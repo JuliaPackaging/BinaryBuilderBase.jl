@@ -697,11 +697,16 @@ function get_addable_spec(name::AbstractString, version::VersionNumber;
     return package_spec
 end
 
+# Selectors run on the host. A target manifest resolved with julia_version=nothing
+# can contain old versions of stdlibs like TOML that break the host's Pkg.
+const selector_load_path = join(("@stdlib", "@"), pathsep)
+
 # Helper function to install packages also in Julia v1.8
 function Pkg_add(args...; kwargs...)
     # we don't want to precompile packages during installation
     # auto-precompilation also calls `Pkg.instantiate` which will warn about non-VERSION `julia_version` values
-    withenv("JULIA_PKG_PRECOMPILE_AUTO" => "false") do
+    withenv("JULIA_PKG_PRECOMPILE_AUTO" => "false",
+            "JULIA_LOAD_PATH" => selector_load_path) do
         @static if VERSION < v"1.8.0"
             Pkg.add(args...; kwargs...)
         else
@@ -715,18 +720,6 @@ function Pkg_add(args...; kwargs...)
     end
 end
 
-"""
-    setup_dependencies(prefix::Prefix, dependencies::Vector{PackageSpec}, platform::AbstractPlatform; verbose::Bool = false)
-
-Given a list of JLL package specifiers, install their artifacts into the build prefix.
-The artifacts are installed into the global artifact store, then copied into a temporary location,
-then finally symlinked into the build prefix.  This allows us to (a) save download bandwidth by not
-downloading the same artifacts over and over again, (b) maintain separation in the event of
-catastrophic containment failure, avoiding hosing the main system if a build script decides to try
-to modify the dependent artifact files, and (c) keep a record of what files are a part of
-dependencies as opposed to the package being built, in the form of symlinks to a specific artifacts
-directory.
-"""
 # Whether `platforms_match` treats a missing "sanitize" tag as "not sanitized".  Older
 # versions of Julia treat it as a wildcard instead, so that an unsanitized platform would
 # also match sanitized artifacts; since Julia v1.14 a platform without the tag only
@@ -747,6 +740,56 @@ end
 # Fallback for other types, like `AnyPlatform`.
 normalize_platform(p::AbstractPlatform) = p
 
+# Pkg.add runs selectors before writing the manifest. Run them again with the
+# resolved project so the selector can import the JLL's dependencies. The
+# JLL's own project supplies their names, the resolved manifest their paths.
+function dependency_artifact_meta(name, artifacts_toml, platform, deps_project)
+    root = dirname(abspath(artifacts_toml))
+    selector = joinpath(root, ".pkg", "select_artifacts.jl")
+    if !isfile(selector) || !(platform isa Platform)
+        return artifact_meta(name, artifacts_toml; platform)
+    end
+
+    # As in Pkg.Operations.collect_artifacts, isolate each selector's globals,
+    # package initialization and LOAD_PATH changes in its own Julia process.
+    # Selectors must keep the tags of the target triplet they are given: they run
+    # on the build host, so whatever they detect there doesn't describe the target.
+    code = """
+        $(Base.load_path_setup_code(false))
+        include($(repr(selector)))
+        """
+    cmd = `$(Base.julia_cmd()) -O0 --compile=min -t1 --startup-file=no --history-file=no
+           --project=$(abspath(deps_project)) -e $code $(triplet(platform))`
+    cmd = addenv(Cmd(cmd; dir=dirname(selector)),
+                 "JULIA_LOAD_PATH" => string(selector_load_path, pathsep, root))
+    output = read(cmd, String)
+    selected = TOML.tryparse(output)
+    if selected isa TOML.ParserError
+        error("Invalid TOML from $selector for $(triplet(platform)): $(sprint(showerror, selected))")
+    end
+    # An empty selection is authoritative, even if a plain lookup would match.
+    meta = get(selected, name, nothing)
+    if meta !== nothing && !(meta isa Dict && haskey(meta, "git-tree-sha1"))
+        error("Invalid metadata for $name from $selector for $(triplet(platform))")
+    end
+    return meta
+end
+
+"""
+    setup_dependencies(prefix::Prefix, dependencies::Vector{PackageSpec}, platform::AbstractPlatform; verbose::Bool = false)
+
+Given a list of JLL package specifiers, install their artifacts into the build prefix.
+For JLLs with a dynamic artifact selector, run it for the target triplet in the resolved
+dependency project. A selector failure aborts setup. A missing mapping emits a warning.
+
+The artifacts are installed into the global artifact store, then copied into a temporary location,
+then finally symlinked into the build prefix.  This allows us to (a) save download bandwidth by not
+downloading the same artifacts over and over again, (b) maintain separation in the event of
+catastrophic containment failure, avoiding hosing the main system if a build script decides to try
+to modify the dependent artifact files, and (c) keep a record of what files are a part of
+dependencies as opposed to the package being built, in the form of symlinks to a specific artifacts
+directory.
+"""
 function setup_dependencies(prefix::Prefix,
                             dependencies::Vector{PkgSpec},
                             platform::AbstractPlatform;
@@ -876,7 +919,7 @@ function setup_dependencies(prefix::Prefix,
             # the target as an upper bound: artifacts built for an older OS are usable too.
             normalized_platform = HostPlatform(deepcopy(normalize_platform(platform)))
             @debug "Using normalized platform" normalized_platform
-            meta = artifact_meta(name[1:end-4], artifacts_toml; platform=normalized_platform)
+            meta = dependency_artifact_meta(name[1:end-4], artifacts_toml, normalized_platform, deps_project)
             if meta === nothing
                 @warn("Dependency $(name) does not have a mapping for artifact $(name[1:end-4]) for platform $(triplet(platform))")
                 continue

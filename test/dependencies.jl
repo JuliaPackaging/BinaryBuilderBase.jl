@@ -30,6 +30,95 @@ function test_setup_dependencies(prefix, dependencies, platform)
     end
 end
 
+@testset "Dependency artifact selection" begin
+    mktempdir() do dir
+        # The JLL declares the helper, but only the resolved project knows its path.
+        project = mkpath(joinpath(dir, "project"))
+        root = mkpath(joinpath(dir, "Example_jll"))
+        pkg = mkpath(joinpath(root, ".pkg"))
+        helper = mkpath(joinpath(project, "Helper", "src"))
+        uuid = "e9c2c78f-9700-4ce5-8ac9-295f80d65670"
+        write(joinpath(root, "Project.toml"), "[deps]\nSelectorHelper = \"$uuid\"\n")
+        write(joinpath(project, "Project.toml"), "[deps]\n")
+        write(joinpath(project, "Manifest.toml"), """
+            manifest_format = "2.0"
+            [[deps.SelectorHelper]]
+            uuid = "$uuid"
+            path = "Helper"
+            """)
+        write(joinpath(helper, "SelectorHelper.jl"), """
+            module SelectorHelper
+            function compatible(a, b, ar, br)
+                build, host = ar ? (b, a) : (a, b)
+                return VersionNumber(build) <= VersionNumber(host)
+            end
+            end
+            """)
+
+        toml = joinpath(root, "Artifacts.toml")
+        write(toml, """
+            [[Example]]
+            arch = "x86_64"
+            os = "macos"
+            os_version = "20"
+            libstdcxx_version = "3.4.22"
+            toolkit = "12.0"
+            lazy = true
+            git-tree-sha1 = "0123456789012345678901234567890123456789"
+                [[Example.download]]
+                url = "https://example.invalid/Example.tar.gz"
+            """)
+        function select(version)
+            p = Platform("x86_64", "macos"; os_version=v"21", libstdcxx_version=v"3.4.30",
+                         toolkit=version)
+            p = HostPlatform(BinaryBuilderBase.normalize_platform(p))
+            BinaryBuilderBase.dependency_artifact_meta("Example", toml, p, project)
+        end
+        @test select("12.0")["lazy"]
+        @test select("12.6") === nothing
+
+        selector = joinpath(pkg, "select_artifacts.jl")
+        write(selector, """
+            using TOML, Artifacts, Base.BinaryPlatforms
+            include("platform_augmentation.jl")
+            artifacts_toml = joinpath(dirname(@__DIR__), "Artifacts.toml")
+            platform = augment_platform!(HostPlatform(parse(Platform, only(ARGS))))
+            artifacts = select_downloadable_artifacts(artifacts_toml; platform, include_lazy=true)
+            TOML.print(stdout, artifacts)
+            """)
+        augmentation = joinpath(pkg, "platform_augmentation.jl")
+        sanitize = BinaryBuilderBase.SANITIZE_TAG_IS_STRICT ? nothing : "none"
+        write(augmentation, """
+            using SelectorHelper
+            function augment_platform!(p)
+                @assert get(tags(p), "sanitize", nothing) == $(repr(sanitize))
+                BinaryPlatforms.set_compare_strategy!(p, "toolkit", SelectorHelper.compatible)
+                return p
+            end
+            """)
+        @test select("12.6")["toolkit"] == "12.0"
+        @test select("11.0") === nothing
+
+        # Like Pkg, run the selector from its own directory.
+        write(selector, """
+            isfile("platform_augmentation.jl") || error("wrong directory")
+            print("")
+            """)
+        @test select("12.0") === nothing
+
+        # A custom selector can decline a mapping even if there is an exact match.
+        rm(augmentation)
+        write(selector, "")
+        @test select("12.0") === nothing
+        write(selector, "print(\"[invalid\")")
+        @test_throws ErrorException select("12.0")
+        write(selector, "print(\"[Example]\")")
+        @test_throws ErrorException select("12.0")
+        write(selector, "exit(1)")
+        @test_throws ProcessFailedException select("12.0")
+    end
+end
+
 @testset "Dependencies" begin
     name = "Foo_jll"
     dep = Dependency(PackageSpec(; name = name); platforms=supported_platforms(; experimental=true, exclude=!Sys.isapple))
