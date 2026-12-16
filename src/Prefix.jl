@@ -740,20 +740,12 @@ end
 # Fallback for other types, like `AnyPlatform`.
 normalize_platform(p::AbstractPlatform) = p
 
-# Pkg.add runs selectors before writing the manifest. Run them again with the
-# resolved project so the selector can import the JLL's dependencies. The
-# JLL's own project supplies their names, the resolved manifest their paths.
-function dependency_artifact_meta(name, artifacts_toml, platform, deps_project)
-    root = dirname(abspath(artifacts_toml))
-    selector = joinpath(root, ".pkg", "select_artifacts.jl")
-    if !isfile(selector) || !(platform isa Platform)
-        return artifact_meta(name, artifacts_toml; platform)
-    end
-
-    # As in Pkg.Operations.collect_artifacts, isolate each selector's globals,
-    # package initialization and LOAD_PATH changes in its own Julia process.
-    # Selectors must keep the tags of the target triplet they are given: they run
-    # on the build host, so whatever they detect there doesn't describe the target.
+# As in Pkg.Operations.collect_artifacts, isolate each selector's globals, package
+# initialization and LOAD_PATH changes in its own Julia process. Run it in the resolved
+# dependency project, so that it can import the JLL's dependencies: the JLL's own
+# project supplies their names, the resolved manifest their paths.
+function run_artifact_selector(selector, platform, deps_project)
+    root = dirname(dirname(selector))
     code = """
         $(Base.load_path_setup_code(false))
         include($(repr(selector)))
@@ -767,6 +759,20 @@ function dependency_artifact_meta(name, artifacts_toml, platform, deps_project)
     if selected isa TOML.ParserError
         error("Invalid TOML from $selector for $(triplet(platform)): $(sprint(showerror, selected))")
     end
+    return selected
+end
+
+# Pkg.add runs selectors before writing the manifest, so run them again.
+function dependency_artifact_meta(name, artifacts_toml, platform, deps_project)
+    root = dirname(abspath(artifacts_toml))
+    selector = joinpath(root, ".pkg", "select_artifacts.jl")
+    if !isfile(selector) || !(platform isa Platform)
+        return artifact_meta(name, artifacts_toml; platform)
+    end
+
+    # Selectors must keep the tags of the target triplet they are given: they run
+    # on the build host, so whatever they detect there doesn't describe the target.
+    selected = run_artifact_selector(selector, platform, deps_project)
     # An empty selection is authoritative, even if a plain lookup would match.
     meta = get(selected, name, nothing)
     if meta !== nothing && !(meta isa Dict && haskey(meta, "git-tree-sha1"))
