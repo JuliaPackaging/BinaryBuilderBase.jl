@@ -740,20 +740,12 @@ end
 # Fallback for other types, like `AnyPlatform`.
 normalize_platform(p::AbstractPlatform) = p
 
-# Pkg.add runs selectors before writing the manifest. Run them again with the
-# resolved project so the selector can import the JLL's dependencies. The
-# JLL's own project supplies their names, the resolved manifest their paths.
-function dependency_artifact_meta(name, artifacts_toml, platform, deps_project)
-    root = dirname(abspath(artifacts_toml))
-    selector = joinpath(root, ".pkg", "select_artifacts.jl")
-    if !isfile(selector) || !(platform isa Platform)
-        return artifact_meta(name, artifacts_toml; platform)
-    end
-
-    # As in Pkg.Operations.collect_artifacts, isolate each selector's globals,
-    # package initialization and LOAD_PATH changes in its own Julia process.
-    # Selectors must keep the tags of the target triplet they are given: they run
-    # on the build host, so whatever they detect there doesn't describe the target.
+# As in Pkg.Operations.collect_artifacts, isolate each selector's globals, package
+# initialization and LOAD_PATH changes in its own Julia process. Run it in the resolved
+# dependency project, so that it can import the JLL's dependencies: the JLL's own
+# project supplies their names, the resolved manifest their paths.
+function run_artifact_selector(selector, platform, deps_project)
+    root = dirname(dirname(selector))
     code = """
         $(Base.load_path_setup_code(false))
         include($(repr(selector)))
@@ -767,12 +759,90 @@ function dependency_artifact_meta(name, artifacts_toml, platform, deps_project)
     if selected isa TOML.ParserError
         error("Invalid TOML from $selector for $(triplet(platform)): $(sprint(showerror, selected))")
     end
+    return selected
+end
+
+# Pkg.add runs selectors before writing the manifest, so run them again.
+function dependency_artifact_meta(name, artifacts_toml, platform, deps_project)
+    root = dirname(abspath(artifacts_toml))
+    selector = joinpath(root, ".pkg", "select_artifacts.jl")
+    if !isfile(selector) || !(platform isa Platform)
+        return artifact_meta(name, artifacts_toml; platform)
+    end
+
+    # Selectors must keep the tags of the target triplet they are given: they run
+    # on the build host, so whatever they detect there doesn't describe the target.
+    selected = run_artifact_selector(selector, platform, deps_project)
     # An empty selection is authoritative, even if a plain lookup would match.
     meta = get(selected, name, nothing)
     if meta !== nothing && !(meta isa Dict && haskey(meta, "git-tree-sha1"))
         error("Invalid metadata for $name from $selector for $(triplet(platform))")
     end
     return meta
+end
+
+# Selectors run on the host, and loading a dependency there can need that dependency's
+# host artifact: CUDNN_jll's selector loads CUDA_Runtime_jll, whose dependency
+# CUDA_Driver_jll fails to initialize without its artifact. A selector that catches
+# such a failure selects nothing, and setup only installs target artifacts. Install the
+# host artifacts that loading the dependencies of each JLL with a selector needs.
+# Lazy ones are downloaded on load. Handle dependencies first, as a dependency's own
+# selector may load its own dependencies.
+function install_selector_host_artifacts(manifest, manifest_file, jll_uuids, deps_project)
+    function package_path(uuid)
+        entry = manifest[uuid]
+        if entry.path !== nothing
+            normpath(joinpath(dirname(manifest_file), entry.path))
+        elseif entry.tree_hash !== nothing
+            Pkg.Operations.find_installed(entry.name, uuid, entry.tree_hash)
+        end
+    end
+    selector(path) = joinpath(path, ".pkg", "select_artifacts.jl")
+
+    order = Base.UUID[]
+    seen = Set{Base.UUID}()
+    function visit(uuid)
+        uuid in seen && return
+        push!(seen, uuid)
+        # Selectors load standard libraries from the host's Julia.
+        Pkg.Types.is_stdlib(uuid) && return
+        entry = get(manifest, uuid, nothing)
+        entry === nothing && return
+        foreach(visit, values(entry.deps))
+        push!(order, uuid)
+    end
+    for uuid in jll_uuids
+        path = haskey(manifest, uuid) ? package_path(uuid) : nothing
+        if path !== nothing && isfile(selector(path))
+            foreach(visit, values(manifest[uuid].deps))
+        end
+    end
+
+    host = HostPlatform()
+    for uuid in order
+        name = manifest[uuid].name
+        path = package_path(uuid)
+        path === nothing && continue
+        tomls = filter(isfile, [joinpath(path, f) for f in Pkg.Artifacts.artifact_names])
+        isempty(tomls) && continue
+        artifacts_toml = first(tomls)
+        selected = if isfile(selector(path))
+            run_artifact_selector(selector(path), host, deps_project)
+        else
+            select_downloadable_artifacts(artifacts_toml; platform=host)
+        end
+        for (artifact_name, meta) in selected
+            get(meta, "lazy", false) && continue
+            @debug "Installing host artifact for selectors" name artifact_name
+            try
+                ensure_artifact_installed(artifact_name, meta, artifacts_toml; platform=host)
+            catch err
+                error("Could not install host artifact $artifact_name of $name, " *
+                      "which artifact selectors of dependent JLLs may need: " *
+                      sprint(showerror, err))
+            end
+        end
+    end
 end
 
 """
@@ -883,7 +953,11 @@ function setup_dependencies(prefix::Prefix,
             @debug "Re-installing stdlib dependencies" [pkg.name for pkg in stdlib_pkgspecs]
             # TODO: shouldn't this take platform?
             Pkg_add(stdlib_pkgspecs; io=outs, julia_version=nothing)
+            ctx = Pkg.Types.Context()
         end
+
+        install_selector_host_artifacts(ctx.env.manifest, ctx.env.manifest_file,
+                                        installed_jll_uuids, deps_project)
 
         # Load their Artifacts.toml files
         @debug "Loading Artifacts.toml files for dependencies"

@@ -1,5 +1,6 @@
 using Test
 using Pkg, Base.BinaryPlatforms
+using Pkg.Artifacts: archive_artifact, artifact_exists, create_artifact, remove_artifact
 using BinaryBuilderBase
 using BinaryBuilderBase: getname, getpkg, dependencify, destdir, PKG_VERSIONS, get_addable_spec, cached_git_clone
 using JSON
@@ -116,6 +117,133 @@ end
         @test_throws ErrorException select("12.0")
         write(selector, "exit(1)")
         @test_throws ProcessFailedException select("12.0")
+    end
+end
+
+@testset "Host artifacts for dependency selectors" begin
+    mktempdir() do dir
+        # Example_jll's selector loads SelectorHelper, whose own selector loads
+        # SelectorDependency. Both need a host artifact to initialize, so these have to
+        # be installed dependencies first. Unrelated has an artifact too, but no
+        # selector loads it.
+        artifact(contents) = create_artifact(d -> write(joinpath(d, "file"), contents))
+        hashes = Dict(name => artifact(name * string(rand(UInt64)))
+                      for name in ("HelperData", "LazyData", "DependencyData", "UnrelatedData"))
+        tarball(name) = joinpath(dir, name * ".tar.gz")
+        sha256s = Dict(name => archive_artifact(hash, tarball(name)) for (name, hash) in hashes)
+        foreach(remove_artifact, values(hashes))
+        stanza(name, lazy=false) = """
+            [$name]
+            git-tree-sha1 = "$(hashes[name])"
+            lazy = $lazy
+                [[$name.download]]
+                url = "file://$(tarball(name))"
+                sha256 = "$(sha256s[name])"
+            """
+
+        names = ("Example_jll", "SelectorHelper", "SelectorDependency", "Unrelated")
+        uuids = Dict(name => string(Base.UUID(rand(UInt128))) for name in names)
+        artifacts_uuid = "56f22d72-fd6d-98f1-02f0-08ddc0907c33"
+        project = mkpath(joinpath(dir, "project"))
+        write(joinpath(project, "Project.toml"), "[deps]\n")
+        manifest_file = joinpath(project, "Manifest.toml")
+        write(manifest_file, """
+            manifest_format = "2.0"
+            [[deps.Artifacts]]
+            uuid = "$artifacts_uuid"
+            [[deps.Example_jll]]
+            uuid = "$(uuids["Example_jll"])"
+            deps = ["SelectorHelper"]
+            path = "Example_jll"
+            [[deps.SelectorHelper]]
+            uuid = "$(uuids["SelectorHelper"])"
+            deps = ["Artifacts", "SelectorDependency"]
+            path = "SelectorHelper"
+            [[deps.SelectorDependency]]
+            uuid = "$(uuids["SelectorDependency"])"
+            deps = ["Artifacts"]
+            path = "SelectorDependency"
+            [[deps.Unrelated]]
+            uuid = "$(uuids["Unrelated"])"
+            path = "Unrelated"
+            """)
+        function package(name, deps, artifact=nothing)
+            mkpath(joinpath(project, name, "src"))
+            write(joinpath(project, name, "Project.toml"), """
+                name = "$name"
+                uuid = "$(uuids[name])"
+                [deps]
+                $(join(("$dep = \"$(get(uuids, dep, artifacts_uuid))\"" for dep in deps), "\n"))
+                """)
+            write(joinpath(project, name, "src", name * ".jl"), artifact === nothing ?
+                  "module $name end\n" :
+                  "module $name\nusing Artifacts\n__init__() = artifact\"$artifact\"\nend\n")
+        end
+        # Select the package's artifacts, including lazy ones, only if `dep` loads.
+        function selector(name, dep)
+            mkpath(joinpath(project, name, ".pkg"))
+            write(joinpath(project, name, ".pkg", "select_artifacts.jl"), """
+                using TOML, Artifacts, Base.BinaryPlatforms
+                try
+                    using $dep
+                catch
+                end
+                artifacts = if @isdefined($dep)
+                    platform = HostPlatform(parse(Platform, only(ARGS)))
+                    toml = joinpath(dirname(@__DIR__), "Artifacts.toml")
+                    select_downloadable_artifacts(toml; platform, include_lazy=true)
+                else
+                    Dict()
+                end
+                TOML.print(stdout, artifacts)
+                """)
+        end
+        package("Example_jll", ["SelectorHelper"])
+        selector("Example_jll", "SelectorHelper")
+        package("SelectorHelper", ["Artifacts", "SelectorDependency"], "HelperData")
+        selector("SelectorHelper", "SelectorDependency")
+        package("SelectorDependency", ["Artifacts"], "DependencyData")
+        package("Unrelated", [])
+        write(joinpath(project, "SelectorHelper", "Artifacts.toml"),
+              stanza("HelperData") * stanza("LazyData", true))
+        write(joinpath(project, "SelectorDependency", "Artifacts.toml"), stanza("DependencyData"))
+        write(joinpath(project, "Unrelated", "Artifacts.toml"), stanza("UnrelatedData"))
+        toml = joinpath(project, "Example_jll", "Artifacts.toml")
+        write(toml, """
+            [[Example]]
+            arch = "aarch64"
+            os = "linux"
+            lazy = true
+            git-tree-sha1 = "0123456789012345678901234567890123456789"
+                [[Example.download]]
+                url = "https://example.invalid/Example.tar.gz"
+            """)
+
+        select() = BinaryBuilderBase.dependency_artifact_meta(
+            "Example", toml, Platform("aarch64", "linux"), project)
+        manifest = Pkg.Types.read_manifest(manifest_file)
+        jlls = Set([Base.UUID(uuids["Example_jll"])])
+        install() = BinaryBuilderBase.install_selector_host_artifacts(manifest, manifest_file,
+                                                                      jlls, project)
+        # The artifacts are local, so don't ask a package server for them.
+        withenv("JULIA_PKG_SERVER" => "") do
+            try
+                @test select() === nothing
+                install()
+                @test artifact_exists(hashes["DependencyData"])
+                @test artifact_exists(hashes["HelperData"])
+                @test !artifact_exists(hashes["LazyData"])
+                @test !artifact_exists(hashes["UnrelatedData"])
+                @test select()["git-tree-sha1"] == "0123456789012345678901234567890123456789"
+
+                # A host artifact that can't be installed is an error, not an empty selection.
+                remove_artifact(hashes["HelperData"])
+                rm(tarball("HelperData"))
+                @test_throws ErrorException install()
+            finally
+                foreach(remove_artifact, values(hashes))
+            end
+        end
     end
 end
 
