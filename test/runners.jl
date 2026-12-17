@@ -74,6 +74,12 @@ end
     end
 end
 
+@testset "pkg-config search path" begin
+    # Meson installs `.pc` files to `libdata/pkgconfig` on FreeBSD
+    envs = BinaryBuilderBase.platform_envs(Platform("x86_64", "freebsd"), "")
+    @test "$(envs["prefix"])/libdata/pkgconfig" in split(envs["PKG_CONFIG_PATH"], ":")
+end
+
 @testset "with_logfile" begin
     mktempdir() do dir
         logfile = joinpath(dir, "dir", "logfile.txt")
