@@ -346,10 +346,26 @@ end
             platform = Platform("i686", "linux"; libc="musl")
             # `match_mode=:any` is a workaround for
             # <https://github.com/JuliaPackaging/BinaryBuilderBase.jl/issues/358>.
-            @test_logs (:warn, r"Dependency LibOSXUnwind_jll does not have a mapping for artifact LibOSXUnwind for platform i686-linux-musl") match_mode=(VERSION >= v"1.11.0-" ? :any : :all) begin
+            @test_logs (:warn, r"^Missing direct dependencies for platform i686-linux-musl: LibOSXUnwind_jll v[0-9.+]+\n") match_mode=(VERSION >= v"1.11.0-" ? :any : :all) begin
                 setup_dependencies(prefix, getpkg.(dependencies), platform)
             end
             @test "destdir" ∉ readdir(dirname(destdir(dir, platform)))
+        end
+
+        # GLFW_jll supports Windows, but the X11 libraries it uses on other platforms don't
+        with_temp_project() do dir
+            prefix = Prefix(dir)
+            dependencies = [PackageSpec(; name="GLFW_jll", version="3.4.0")]
+            platform = Platform("x86_64", "windows")
+            logs, artifact_paths = Test.collect_test_logs() do
+                setup_dependencies(prefix, dependencies, platform)
+            end
+            @test !isempty(artifact_paths)
+            messages = [string(log.message) for log in logs]
+            @test !any(contains("Missing direct dependencies"), messages)
+            transitive = filter(contains("Missing transitive dependencies for platform x86_64-w64-mingw32: "), messages)
+            @test length(transitive) == 1
+            @test contains(only(transitive), "Xorg_libXcursor_jll v")
         end
 
         # Test setup of dependencies that depend on the Julia version
