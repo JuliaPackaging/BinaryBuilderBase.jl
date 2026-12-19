@@ -1432,8 +1432,9 @@ function platform_envs(platform::AbstractPlatform, src_name::AbstractString;
         "MESON_HOST_TOOLCHAIN" => "/opt/toolchains/$(triplet(host_platform))/host_$(host_target).meson",
         "MESON_TARGET_TOOLCHAIN" => "/opt/toolchains/$(triplet(platform))/target_$(target).meson",
 
-        # We should always be looking for packages already in the prefix
-        "PKG_CONFIG_PATH" => "$(prefix)/lib/pkgconfig:$(prefix)/lib64/pkgconfig:$(prefix)/share/pkgconfig",
+        # We should always be looking for packages already in the prefix.
+        # Meson installs `.pc` files to `libdata/pkgconfig` on FreeBSD.
+        "PKG_CONFIG_PATH" => "$(prefix)/lib/pkgconfig:$(prefix)/lib64/pkgconfig:$(prefix)/share/pkgconfig:$(prefix)/libdata/pkgconfig",
         "PKG_CONFIG_SYSROOT_DIR" => prefix,
 
         # ccache options
