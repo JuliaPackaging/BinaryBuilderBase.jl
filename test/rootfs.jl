@@ -39,8 +39,10 @@ using BinaryBuilderBase: RustBuild, CompilerShard
     ]
     @test expand_gfortran_versions(Platform("aarch64", "freebsd")) ==
         [Platform("aarch64", "freebsd"; libgfortran_version=v"5")]
-    @test expand_gfortran_versions([Platform("x86_64", "linux"; sanitize="memory")]) ==
-        [Platform("x86_64", "linux"; sanitize="memory")]
+    for sanitize in ("memory", "memory_origins", "memory_retval", "memory_retval_origins")
+        @test expand_gfortran_versions([Platform("x86_64", "linux"; sanitize)]) ==
+            [Platform("x86_64", "linux"; sanitize)]
+    end
     @test expand_gfortran_versions(Platform[]) isa Vector{Platform}
 
     # expand_cxxstring_abis
@@ -76,8 +78,10 @@ using BinaryBuilderBase: RustBuild, CompilerShard
     ]
     @test expand_cxxstring_abis([Platform("i686", "linux"; cxxstring_abi="cxx11")]) ==
         [Platform("i686", "linux"; cxxstring_abi="cxx11")]
-    @test expand_cxxstring_abis([Platform("x86_64", "linux"; sanitize="memory")]) ==
-        [Platform("x86_64", "linux"; sanitize="memory", cxxstring_abi="cxx11")]
+    for sanitize in ("memory", "memory_origins", "memory_retval", "memory_retval_origins")
+        @test expand_cxxstring_abis([Platform("x86_64", "linux"; sanitize)]; old_abis=true) ==
+            [Platform("x86_64", "linux"; sanitize, cxxstring_abi="cxx11")]
+    end
     @test expand_cxxstring_abis(Platform[]) isa Vector{Platform}
 
     # expand_microarchitectures
@@ -136,6 +140,28 @@ using BinaryBuilderBase: RustBuild, CompilerShard
 end
 
 @testset "Compiler Shards" begin
+    @testset "MSAN ABI" begin
+        # The ABI doesn't depend on the version of Clang that a recipe prefers, although Clang
+        # 16 changed its default
+        @testset "$(sanitize)" for sanitize in ("memory", "memory_origins", "memory_retval", "memory_retval_origins")
+            platform = Platform("x86_64", "linux"; sanitize)
+            retval = startswith(sanitize, "memory_retval")
+            for preferred_llvm_version in (v"13.0.1", v"18.1.7")
+                gcc_version, clang_version = BinaryBuilderBase.select_compiler_versions(
+                    platform, [:c], BinaryBuilderBase.available_gcc_builds,
+                    BinaryBuilderBase.available_llvm_builds, v"10", preferred_llvm_version)
+                @test clang_version >= v"16" || (!retval && clang_version.major == 13)
+                mktempdir() do bin_path
+                    generate_compiler_wrappers!(platform; bin_path, gcc_version, clang_version)
+                    clang = read(joinpath(bin_path, triplet(platform), "clang"), String)
+                    @test occursin("-fsanitize=memory", clang)
+                    @test occursin("-fsanitize-memory-track-origins", clang) == endswith(sanitize, "origins")
+                    @test occursin("-fno-sanitize-memory-param-retval", clang) == (!retval && clang_version >= v"16")
+                end
+            end
+        end
+    end
+
     @testset "Concurrent initialization" begin
         # the shard list must never be observed partially filled by concurrent callers
         expected = length(BinaryBuilderBase.all_compiler_shards())
