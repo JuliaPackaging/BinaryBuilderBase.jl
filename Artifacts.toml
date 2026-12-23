@@ -2440,247 +2440,269 @@ os = "linux"
     sha256 = "67af1d056d463465715c06676aca62e26cef02fdf79c7223a12a15d52084588f"
     url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v14.2.0/GCCBootstrap-riscv64-linux-musl.v14.2.0.x86_64-linux-musl.unpacked.tar.gz"
 
-[["GCCBootstrap-x86_64-apple-darwin20.v10.2.0.x86_64-linux-musl.squashfs"]]
+[["GCCBootstrap-x86_64-apple-darwin14.v10.2.0.x86_64-linux-musl.squashfs"]]
 arch = "x86_64"
-git-tree-sha1 = "96cbc605229157758699d31b060c5e9ebfc710ba"
+git-tree-sha1 = "ceb591a6cf8b32224a2a62cf3d8a9572c1c83e62"
 lazy = true
 libc = "musl"
 os = "linux"
 
-    [["GCCBootstrap-x86_64-apple-darwin20.v10.2.0.x86_64-linux-musl.squashfs".download]]
-    sha256 = "47d63a76cd7d60bbeffce8fffd29d7a005721a00061f20ec3eaec975f39b884c"
-    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v10.2.0/GCCBootstrap-x86_64-apple-darwin20.v10.2.0.x86_64-linux-musl.squashfs.tar.gz"
+    [["GCCBootstrap-x86_64-apple-darwin14.v10.2.0.x86_64-linux-musl.squashfs".download]]
+    sha256 = "3f49151d17e8cdfa4a66ace9d63e73389be57264815278a0a9b6469c84a14129"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v10.2.0+3/GCCBootstrap-x86_64-apple-darwin14.v10.2.0.x86_64-linux-musl.squashfs.tar.gz"
 
-[["GCCBootstrap-x86_64-apple-darwin20.v10.2.0.x86_64-linux-musl.unpacked"]]
+[["GCCBootstrap-x86_64-apple-darwin14.v10.2.0.x86_64-linux-musl.unpacked"]]
 arch = "x86_64"
-git-tree-sha1 = "81373bcc3daa033a0c7a21645347923aad5fdbb2"
+git-tree-sha1 = "b2551286bd1fbd0ccb082910724aa00edcf17787"
 lazy = true
 libc = "musl"
 os = "linux"
 
-    [["GCCBootstrap-x86_64-apple-darwin20.v10.2.0.x86_64-linux-musl.unpacked".download]]
-    sha256 = "f52263e69c326975a0ec27229f9443fbefafca55d8a1ed7ed2e4c78fd42ae1fa"
-    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v10.2.0/GCCBootstrap-x86_64-apple-darwin20.v10.2.0.x86_64-linux-musl.unpacked.tar.gz"
+    [["GCCBootstrap-x86_64-apple-darwin14.v10.2.0.x86_64-linux-musl.unpacked".download]]
+    sha256 = "f2ca598a4f993cc73b1daaeb1fcf0ac26cd814f785e7580e0fdd25254fa028e8"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v10.2.0+3/GCCBootstrap-x86_64-apple-darwin14.v10.2.0.x86_64-linux-musl.unpacked.tar.gz"
 
-[["GCCBootstrap-x86_64-apple-darwin20.v11.1.0.x86_64-linux-musl.squashfs"]]
+[["GCCBootstrap-x86_64-apple-darwin14.v11.1.0.x86_64-linux-musl.squashfs"]]
 arch = "x86_64"
-git-tree-sha1 = "08cdccdffcb31d496daf3ac867f162a82ed17379"
+git-tree-sha1 = "08fa4290c21832a3f98eacafc8a952139b2639f1"
 lazy = true
 libc = "musl"
 os = "linux"
 
-    [["GCCBootstrap-x86_64-apple-darwin20.v11.1.0.x86_64-linux-musl.squashfs".download]]
-    sha256 = "b1c4fb38b2c6b18b49c3a1d9d5c2e84165fb27139a151dc063dc8214498ade98"
-    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v11.1.0/GCCBootstrap-x86_64-apple-darwin20.v11.1.0.x86_64-linux-musl.squashfs.tar.gz"
+    [["GCCBootstrap-x86_64-apple-darwin14.v11.1.0.x86_64-linux-musl.squashfs".download]]
+    sha256 = "0937706e86f93653f2403911a15321c18b6a11862ec6ac3728a027a38cc036fc"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v11.1.0+0/GCCBootstrap-x86_64-apple-darwin14.v11.1.0.x86_64-linux-musl.squashfs.tar.gz"
 
-[["GCCBootstrap-x86_64-apple-darwin20.v11.1.0.x86_64-linux-musl.unpacked"]]
+[["GCCBootstrap-x86_64-apple-darwin14.v11.1.0.x86_64-linux-musl.unpacked"]]
 arch = "x86_64"
-git-tree-sha1 = "056e294b3a46f528649aead1cdd49d750357582b"
+git-tree-sha1 = "a0cd36f58b4a17cf3fe8ebc6e49920efdfd5993f"
 lazy = true
 libc = "musl"
 os = "linux"
 
-    [["GCCBootstrap-x86_64-apple-darwin20.v11.1.0.x86_64-linux-musl.unpacked".download]]
-    sha256 = "0b85de4ec2b52741dd1f69d64882ab87885474afdf1d415a50c76b63438354ad"
-    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v11.1.0/GCCBootstrap-x86_64-apple-darwin20.v11.1.0.x86_64-linux-musl.unpacked.tar.gz"
+    [["GCCBootstrap-x86_64-apple-darwin14.v11.1.0.x86_64-linux-musl.unpacked".download]]
+    sha256 = "f87998372d651ef3814054ace7b3f03ab732c62a5ad35aa81ae4f5e11da51400"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v11.1.0+0/GCCBootstrap-x86_64-apple-darwin14.v11.1.0.x86_64-linux-musl.unpacked.tar.gz"
 
-[["GCCBootstrap-x86_64-apple-darwin20.v12.1.0.x86_64-linux-musl.squashfs"]]
+[["GCCBootstrap-x86_64-apple-darwin14.v12.1.0.x86_64-linux-musl.squashfs"]]
 arch = "x86_64"
-git-tree-sha1 = "cf503161ea3b936f3e6105bc8f473c265ded41f5"
+git-tree-sha1 = "0d7ca81945ea20b005e93153e2a90c2a132807bf"
 lazy = true
 libc = "musl"
 os = "linux"
 
-    [["GCCBootstrap-x86_64-apple-darwin20.v12.1.0.x86_64-linux-musl.squashfs".download]]
-    sha256 = "18d7e0c7f2b452105986e8ceb7b3ecabfed2328f9788d76a64c90258ba53000b"
-    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v12.1.0/GCCBootstrap-x86_64-apple-darwin20.v12.1.0.x86_64-linux-musl.squashfs.tar.gz"
+    [["GCCBootstrap-x86_64-apple-darwin14.v12.1.0.x86_64-linux-musl.squashfs".download]]
+    sha256 = "645248d32dd2d978885e2206716d09721dea044e6eec8f2bc58febdc0f02ba2c"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v12.1.0/GCCBootstrap-x86_64-apple-darwin14.v12.1.0.x86_64-linux-musl.squashfs.tar.gz"
 
-[["GCCBootstrap-x86_64-apple-darwin20.v12.1.0.x86_64-linux-musl.unpacked"]]
+[["GCCBootstrap-x86_64-apple-darwin14.v12.1.0.x86_64-linux-musl.unpacked"]]
 arch = "x86_64"
-git-tree-sha1 = "9b7503be3825c09f0b053a240a0a3854d9603239"
+git-tree-sha1 = "4128d403b2d26ca7c1ca9de089db1e376a89e3e2"
 lazy = true
 libc = "musl"
 os = "linux"
 
-    [["GCCBootstrap-x86_64-apple-darwin20.v12.1.0.x86_64-linux-musl.unpacked".download]]
-    sha256 = "344b60867baf43ba9f3e14dfa67c4c1dc5d6f648bc4728b458f4c9fae4855a5a"
-    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v12.1.0/GCCBootstrap-x86_64-apple-darwin20.v12.1.0.x86_64-linux-musl.unpacked.tar.gz"
+    [["GCCBootstrap-x86_64-apple-darwin14.v12.1.0.x86_64-linux-musl.unpacked".download]]
+    sha256 = "edaec12ba184e4b93cd108c78b924c01e75cd9a640fe53ae639f384543c16af3"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v12.1.0/GCCBootstrap-x86_64-apple-darwin14.v12.1.0.x86_64-linux-musl.unpacked.tar.gz"
 
-[["GCCBootstrap-x86_64-apple-darwin20.v13.2.0.x86_64-linux-musl.squashfs"]]
+[["GCCBootstrap-x86_64-apple-darwin14.v13.2.0.x86_64-linux-musl.squashfs"]]
 arch = "x86_64"
-git-tree-sha1 = "55282cb45ffd5f46b9ef3818da67aa123bd19372"
+git-tree-sha1 = "5eb5031ae762371b4d407ce2b0731f750f754c5d"
 lazy = true
 libc = "musl"
 os = "linux"
 
-    [["GCCBootstrap-x86_64-apple-darwin20.v13.2.0.x86_64-linux-musl.squashfs".download]]
-    sha256 = "e4cfda381b804391ca045fcfc04ae5d15c7d890b5fd54fe7b4f6a9434fd67359"
-    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v13.2.0/GCCBootstrap-x86_64-apple-darwin20.v13.2.0.x86_64-linux-musl.squashfs.tar.gz"
+    [["GCCBootstrap-x86_64-apple-darwin14.v13.2.0.x86_64-linux-musl.squashfs".download]]
+    sha256 = "9a05c158b7e457f60c7ab360425e5c753952d009ea49bab6db8a0b14e5b14794"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v13.2.0/GCCBootstrap-x86_64-apple-darwin14.v13.2.0.x86_64-linux-musl.squashfs.tar.gz"
 
-[["GCCBootstrap-x86_64-apple-darwin20.v13.2.0.x86_64-linux-musl.unpacked"]]
+[["GCCBootstrap-x86_64-apple-darwin14.v13.2.0.x86_64-linux-musl.unpacked"]]
 arch = "x86_64"
-git-tree-sha1 = "9e869e0980953e71ef221af8fa31438b6f8120d1"
+git-tree-sha1 = "e0759d792942965f15f13259e7582ac5285d7fdd"
 lazy = true
 libc = "musl"
 os = "linux"
 
-    [["GCCBootstrap-x86_64-apple-darwin20.v13.2.0.x86_64-linux-musl.unpacked".download]]
-    sha256 = "7797b713b4dea3fecb27cec1dc99692792f8e5c681ba76c84d7f3af665abcebc"
-    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v13.2.0/GCCBootstrap-x86_64-apple-darwin20.v13.2.0.x86_64-linux-musl.unpacked.tar.gz"
+    [["GCCBootstrap-x86_64-apple-darwin14.v13.2.0.x86_64-linux-musl.unpacked".download]]
+    sha256 = "0e6786dac11e3bf5b1c686ed8163a71a762ca632d115757ef2a08116b7dccef1"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v13.2.0/GCCBootstrap-x86_64-apple-darwin14.v13.2.0.x86_64-linux-musl.unpacked.tar.gz"
 
-[["GCCBootstrap-x86_64-apple-darwin20.v14.2.0.x86_64-linux-musl.squashfs"]]
+[["GCCBootstrap-x86_64-apple-darwin14.v14.2.0.x86_64-linux-musl.squashfs"]]
 arch = "x86_64"
-git-tree-sha1 = "7f96e34ce7b4839a98fd9156003b36b362d212d0"
+git-tree-sha1 = "20b9705b8c69d8f4c6901f2a08e559d66d937f28"
 lazy = true
 libc = "musl"
 os = "linux"
 
-    [["GCCBootstrap-x86_64-apple-darwin20.v14.2.0.x86_64-linux-musl.squashfs".download]]
-    sha256 = "b18fd693387f9c2953cc683b5745b1b6ea86b8f10169d3b717f43c21245bd467"
-    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v14.3.0/GCCBootstrap-x86_64-apple-darwin20.v14.3.0.x86_64-linux-musl.squashfs.tar.gz"
+    [["GCCBootstrap-x86_64-apple-darwin14.v14.2.0.x86_64-linux-musl.squashfs".download]]
+    sha256 = "6e4f229354585517e3afa0183a4bad58529ea0006c252666e7a9377f23d55fdb"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v14.2.0/GCCBootstrap-x86_64-apple-darwin14.v14.2.0.x86_64-linux-musl.squashfs.tar.gz"
 
-[["GCCBootstrap-x86_64-apple-darwin20.v14.2.0.x86_64-linux-musl.unpacked"]]
+[["GCCBootstrap-x86_64-apple-darwin14.v14.2.0.x86_64-linux-musl.unpacked"]]
 arch = "x86_64"
-git-tree-sha1 = "9bc1f93269058cb5baf17b87dde6471d17eb6fd7"
+git-tree-sha1 = "2efea834af3aeadd4113565d9a7f9ed7aa1461c7"
 lazy = true
 libc = "musl"
 os = "linux"
 
-    [["GCCBootstrap-x86_64-apple-darwin20.v14.2.0.x86_64-linux-musl.unpacked".download]]
-    sha256 = "21a6065d671420d4aa8aa6f8d92e2e3e3cbbd577cee275383016c6ad2097f279"
-    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v14.3.0/GCCBootstrap-x86_64-apple-darwin20.v14.3.0.x86_64-linux-musl.unpacked.tar.gz"
+    [["GCCBootstrap-x86_64-apple-darwin14.v14.2.0.x86_64-linux-musl.unpacked".download]]
+    sha256 = "4c1d2a4334cdadb6bcf2418fefb82abcc10eb4ea3ee5bec03f41c17ed9d9af44"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v14.2.0/GCCBootstrap-x86_64-apple-darwin14.v14.2.0.x86_64-linux-musl.unpacked.tar.gz"
 
-[["GCCBootstrap-x86_64-apple-darwin20.v15.2.0.x86_64-linux-musl.squashfs"]]
+[["GCCBootstrap-x86_64-apple-darwin14.v15.2.0.x86_64-linux-musl.squashfs"]]
 arch = "x86_64"
-git-tree-sha1 = "5e2958f7d47fb282ebc4a90521577c89ab18b520"
+git-tree-sha1 = "0c91dddf4d0e1fb6a50404e1b1a4b262c44b5be2"
 lazy = true
 libc = "musl"
 os = "linux"
 
-    [["GCCBootstrap-x86_64-apple-darwin20.v15.2.0.x86_64-linux-musl.squashfs".download]]
-    sha256 = "7f6277ffcb37f7556c69237832539d088096211ab8aab9d452e11cd1953963c9"
-    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v15.2.0/GCCBootstrap-x86_64-apple-darwin20.v15.2.0.x86_64-linux-musl.squashfs.tar.gz"
+    [["GCCBootstrap-x86_64-apple-darwin14.v15.2.0.x86_64-linux-musl.squashfs".download]]
+    sha256 = "582c31062eb99f775af92decc84552f19496204bdba4ee90971d1021abe297f8"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v15.2.0/GCCBootstrap-x86_64-apple-darwin14.v15.2.0.x86_64-linux-musl.squashfs.tar.gz"
 
-[["GCCBootstrap-x86_64-apple-darwin20.v15.2.0.x86_64-linux-musl.unpacked"]]
+[["GCCBootstrap-x86_64-apple-darwin14.v15.2.0.x86_64-linux-musl.unpacked"]]
 arch = "x86_64"
-git-tree-sha1 = "6680620b1a3ab05e31f2561a624079a281852262"
+git-tree-sha1 = "dbace84de0f7d38cbbb9f50f323faec05d8c6ec3"
 lazy = true
 libc = "musl"
 os = "linux"
 
-    [["GCCBootstrap-x86_64-apple-darwin20.v15.2.0.x86_64-linux-musl.unpacked".download]]
-    sha256 = "66672264d67e2d492f1c28dd04ce08e70adb926af3622a46a69aabfe7e3a3d81"
-    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v15.2.0/GCCBootstrap-x86_64-apple-darwin20.v15.2.0.x86_64-linux-musl.unpacked.tar.gz"
+    [["GCCBootstrap-x86_64-apple-darwin14.v15.2.0.x86_64-linux-musl.unpacked".download]]
+    sha256 = "0d91c2f533ac9e539139764fb4796e4a27967d9df8349bac786667aa34805252"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v15.2.0/GCCBootstrap-x86_64-apple-darwin14.v15.2.0.x86_64-linux-musl.unpacked.tar.gz"
 
-[["GCCBootstrap-x86_64-apple-darwin20.v5.2.0.x86_64-linux-musl.squashfs"]]
+[["GCCBootstrap-x86_64-apple-darwin14.v4.8.5.x86_64-linux-musl.squashfs"]]
 arch = "x86_64"
-git-tree-sha1 = "a942e335181667413cdf4b8fd7ef46e21e7196b9"
+git-tree-sha1 = "2a72bae39ca5a8378ee6036b4543c1e745b9b1c9"
 lazy = true
 libc = "musl"
 os = "linux"
 
-    [["GCCBootstrap-x86_64-apple-darwin20.v5.2.0.x86_64-linux-musl.squashfs".download]]
-    sha256 = "aa07d44052efb77cc1a531100f040ee54dbc39c57af58d2ececd005d0d1069d2"
-    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v5.2.0/GCCBootstrap-x86_64-apple-darwin20.v5.2.0.x86_64-linux-musl.squashfs.tar.gz"
+    [["GCCBootstrap-x86_64-apple-darwin14.v4.8.5.x86_64-linux-musl.squashfs".download]]
+    sha256 = "8a80d0a1f337a9d3a38cb635f4f479165cf35614efef3c9b424fa507ca44814c"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v4.8.5+8/GCCBootstrap-x86_64-apple-darwin14.v4.8.5.x86_64-linux-musl.squashfs.tar.gz"
 
-[["GCCBootstrap-x86_64-apple-darwin20.v5.2.0.x86_64-linux-musl.unpacked"]]
+[["GCCBootstrap-x86_64-apple-darwin14.v4.8.5.x86_64-linux-musl.unpacked"]]
 arch = "x86_64"
-git-tree-sha1 = "f02820faebbacff7a72e2b5528fe6d0700151c7c"
+git-tree-sha1 = "303e65f6896f295459c81aa311b5eb993f702d89"
 lazy = true
 libc = "musl"
 os = "linux"
 
-    [["GCCBootstrap-x86_64-apple-darwin20.v5.2.0.x86_64-linux-musl.unpacked".download]]
-    sha256 = "6a42c36b928dbe8a5d0176cc02d8646baf715e4ee131e97b7c8772676ac279ce"
-    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v5.2.0/GCCBootstrap-x86_64-apple-darwin20.v5.2.0.x86_64-linux-musl.unpacked.tar.gz"
+    [["GCCBootstrap-x86_64-apple-darwin14.v4.8.5.x86_64-linux-musl.unpacked".download]]
+    sha256 = "14b02d187c73f3b068362ed29856a993b7db376a8572393de144941c5e21a98a"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v4.8.5+8/GCCBootstrap-x86_64-apple-darwin14.v4.8.5.x86_64-linux-musl.unpacked.tar.gz"
 
-[["GCCBootstrap-x86_64-apple-darwin20.v6.1.0.x86_64-linux-musl.squashfs"]]
+[["GCCBootstrap-x86_64-apple-darwin14.v5.2.0.x86_64-linux-musl.squashfs"]]
 arch = "x86_64"
-git-tree-sha1 = "35212c044fd6ec11a7a896d5b5366ccc90a05765"
+git-tree-sha1 = "02ea485a0159abfb04a90d25888732a2667c77cb"
 lazy = true
 libc = "musl"
 os = "linux"
 
-    [["GCCBootstrap-x86_64-apple-darwin20.v6.1.0.x86_64-linux-musl.squashfs".download]]
-    sha256 = "16c3bdb077e3d2f8085a38c4097e6e7278a1a0f0b8da4b531b389c211305d890"
-    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v6.1.0/GCCBootstrap-x86_64-apple-darwin20.v6.1.0.x86_64-linux-musl.squashfs.tar.gz"
+    [["GCCBootstrap-x86_64-apple-darwin14.v5.2.0.x86_64-linux-musl.squashfs".download]]
+    sha256 = "db8f8f19647b0c00141ead4af3145048a81d47a63c6b6008d8b0218b0f193be3"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v5.2.0+7/GCCBootstrap-x86_64-apple-darwin14.v5.2.0.x86_64-linux-musl.squashfs.tar.gz"
 
-[["GCCBootstrap-x86_64-apple-darwin20.v6.1.0.x86_64-linux-musl.unpacked"]]
+[["GCCBootstrap-x86_64-apple-darwin14.v5.2.0.x86_64-linux-musl.unpacked"]]
 arch = "x86_64"
-git-tree-sha1 = "42937233b10d27a66b0ae197c3fe0dbbcb26a4b7"
+git-tree-sha1 = "7574987a9a04aebd05f6b5b45bb1cc000af19499"
 lazy = true
 libc = "musl"
 os = "linux"
 
-    [["GCCBootstrap-x86_64-apple-darwin20.v6.1.0.x86_64-linux-musl.unpacked".download]]
-    sha256 = "e4a5a716959ef98a4a8ca0e1a3b267e9bdbaabf9e2abd9741c2f8a970878932d"
-    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v6.1.0/GCCBootstrap-x86_64-apple-darwin20.v6.1.0.x86_64-linux-musl.unpacked.tar.gz"
+    [["GCCBootstrap-x86_64-apple-darwin14.v5.2.0.x86_64-linux-musl.unpacked".download]]
+    sha256 = "45688e52fb8b6f439b40a2aeade5d93c4f5d18c1ab93d1e33c3f279dfbb670d1"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v5.2.0+7/GCCBootstrap-x86_64-apple-darwin14.v5.2.0.x86_64-linux-musl.unpacked.tar.gz"
 
-[["GCCBootstrap-x86_64-apple-darwin20.v7.1.0.x86_64-linux-musl.squashfs"]]
+[["GCCBootstrap-x86_64-apple-darwin14.v6.1.0.x86_64-linux-musl.squashfs"]]
 arch = "x86_64"
-git-tree-sha1 = "75ae392a7a570eec62690b279d04911657425d9d"
+git-tree-sha1 = "a0d1bb26b7a091dc5133cc90eec46eedebc384ef"
 lazy = true
 libc = "musl"
 os = "linux"
 
-    [["GCCBootstrap-x86_64-apple-darwin20.v7.1.0.x86_64-linux-musl.squashfs".download]]
-    sha256 = "81f42145e01426b95936b23ab713f389dc92187361beb9116aad249249e1c3dc"
-    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v7.1.0/GCCBootstrap-x86_64-apple-darwin20.v7.1.0.x86_64-linux-musl.squashfs.tar.gz"
+    [["GCCBootstrap-x86_64-apple-darwin14.v6.1.0.x86_64-linux-musl.squashfs".download]]
+    sha256 = "5ef4e51ece8964971a2bfbdd5d48841ad81f8112f4a47a3eb5fb073facd029e6"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v6.1.0+7/GCCBootstrap-x86_64-apple-darwin14.v6.1.0.x86_64-linux-musl.squashfs.tar.gz"
 
-[["GCCBootstrap-x86_64-apple-darwin20.v7.1.0.x86_64-linux-musl.unpacked"]]
+[["GCCBootstrap-x86_64-apple-darwin14.v6.1.0.x86_64-linux-musl.unpacked"]]
 arch = "x86_64"
-git-tree-sha1 = "79cb5060c4394334672bc66da96cb218a579e39e"
+git-tree-sha1 = "626401d81cae0a1b90e93f3ca3fbe7e7b4156974"
 lazy = true
 libc = "musl"
 os = "linux"
 
-    [["GCCBootstrap-x86_64-apple-darwin20.v7.1.0.x86_64-linux-musl.unpacked".download]]
-    sha256 = "b895df8d6622d929d96ae080ddddd61b45fe99499b56905246d67478ee8907e7"
-    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v7.1.0/GCCBootstrap-x86_64-apple-darwin20.v7.1.0.x86_64-linux-musl.unpacked.tar.gz"
+    [["GCCBootstrap-x86_64-apple-darwin14.v6.1.0.x86_64-linux-musl.unpacked".download]]
+    sha256 = "ba5bb05f59163fe33c767a3abccac0895d00a141bb09b55429b32923f6036cc4"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v6.1.0+7/GCCBootstrap-x86_64-apple-darwin14.v6.1.0.x86_64-linux-musl.unpacked.tar.gz"
 
-[["GCCBootstrap-x86_64-apple-darwin20.v8.1.0.x86_64-linux-musl.squashfs"]]
+[["GCCBootstrap-x86_64-apple-darwin14.v7.1.0.x86_64-linux-musl.squashfs"]]
 arch = "x86_64"
-git-tree-sha1 = "5d3b6142f189268a38eb819678fa45f83c1f9bef"
+git-tree-sha1 = "d18466b0f05c1a5af9769616536c218bce13dd12"
 lazy = true
 libc = "musl"
 os = "linux"
 
-    [["GCCBootstrap-x86_64-apple-darwin20.v8.1.0.x86_64-linux-musl.squashfs".download]]
-    sha256 = "966de8c88741efc02b9cb709f036523f94052082640a9cc9ad3867aa7bb54ecc"
-    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v8.1.0/GCCBootstrap-x86_64-apple-darwin20.v8.1.0.x86_64-linux-musl.squashfs.tar.gz"
+    [["GCCBootstrap-x86_64-apple-darwin14.v7.1.0.x86_64-linux-musl.squashfs".download]]
+    sha256 = "7f5f87b4532e9e5be985d5f8a22b5b72a461212b358ac2772b90174ea7115642"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v7.1.0+7/GCCBootstrap-x86_64-apple-darwin14.v7.1.0.x86_64-linux-musl.squashfs.tar.gz"
 
-[["GCCBootstrap-x86_64-apple-darwin20.v8.1.0.x86_64-linux-musl.unpacked"]]
+[["GCCBootstrap-x86_64-apple-darwin14.v7.1.0.x86_64-linux-musl.unpacked"]]
 arch = "x86_64"
-git-tree-sha1 = "8264b327d39af4271d394fea36ae5297f3ca3d22"
+git-tree-sha1 = "8571aac530057acc3f32ffab9003dc3e00b24723"
 lazy = true
 libc = "musl"
 os = "linux"
 
-    [["GCCBootstrap-x86_64-apple-darwin20.v8.1.0.x86_64-linux-musl.unpacked".download]]
-    sha256 = "e75db48ea57f5e7fac69f858384c334a2e1960c84fae5eacde50b542403871e7"
-    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v8.1.0/GCCBootstrap-x86_64-apple-darwin20.v8.1.0.x86_64-linux-musl.unpacked.tar.gz"
+    [["GCCBootstrap-x86_64-apple-darwin14.v7.1.0.x86_64-linux-musl.unpacked".download]]
+    sha256 = "b21f67f97550d2961bba5858d559e4f3cd66aae6b9b17581d2cfa9a0b823f1f8"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v7.1.0+7/GCCBootstrap-x86_64-apple-darwin14.v7.1.0.x86_64-linux-musl.unpacked.tar.gz"
 
-[["GCCBootstrap-x86_64-apple-darwin20.v9.1.0.x86_64-linux-musl.squashfs"]]
+[["GCCBootstrap-x86_64-apple-darwin14.v8.1.0.x86_64-linux-musl.squashfs"]]
 arch = "x86_64"
-git-tree-sha1 = "e489e3a7672191a5631b52b8969651a039046e7c"
+git-tree-sha1 = "de2e92728655e30b39125416808199dbc74352c3"
 lazy = true
 libc = "musl"
 os = "linux"
 
-    [["GCCBootstrap-x86_64-apple-darwin20.v9.1.0.x86_64-linux-musl.squashfs".download]]
-    sha256 = "845b13c52160f9a3a6fda684707ccbdeb5d85609774d206467cc5874445c76a0"
-    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v9.1.0/GCCBootstrap-x86_64-apple-darwin20.v9.1.0.x86_64-linux-musl.squashfs.tar.gz"
+    [["GCCBootstrap-x86_64-apple-darwin14.v8.1.0.x86_64-linux-musl.squashfs".download]]
+    sha256 = "76979f94d3fbecf7b32c0ba53f708ae1d009ea632c0991f09d68c58a4028deda"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v8.1.0+7/GCCBootstrap-x86_64-apple-darwin14.v8.1.0.x86_64-linux-musl.squashfs.tar.gz"
 
-[["GCCBootstrap-x86_64-apple-darwin20.v9.1.0.x86_64-linux-musl.unpacked"]]
+[["GCCBootstrap-x86_64-apple-darwin14.v8.1.0.x86_64-linux-musl.unpacked"]]
 arch = "x86_64"
-git-tree-sha1 = "ddaf1841d51990262da400f02d5ae3130ca8e4a2"
+git-tree-sha1 = "347f04b690d38042f79c452834c1bd4c59d433e7"
 lazy = true
 libc = "musl"
 os = "linux"
 
-    [["GCCBootstrap-x86_64-apple-darwin20.v9.1.0.x86_64-linux-musl.unpacked".download]]
-    sha256 = "4806c1568b0cb86d2c5f2f50b16609f9d857ff2f5af01963d882c4572ef23e95"
-    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v9.1.0/GCCBootstrap-x86_64-apple-darwin20.v9.1.0.x86_64-linux-musl.unpacked.tar.gz"
+    [["GCCBootstrap-x86_64-apple-darwin14.v8.1.0.x86_64-linux-musl.unpacked".download]]
+    sha256 = "d3b8c20cd896b2a31a3bdf62bd10cbb701424d20c0069d570b3cc719a1754817"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v8.1.0+7/GCCBootstrap-x86_64-apple-darwin14.v8.1.0.x86_64-linux-musl.unpacked.tar.gz"
+
+[["GCCBootstrap-x86_64-apple-darwin14.v9.1.0.x86_64-linux-musl.squashfs"]]
+arch = "x86_64"
+git-tree-sha1 = "ffc6a274bbdece1352d8ca1357b2e479fa3ef472"
+lazy = true
+libc = "musl"
+os = "linux"
+
+    [["GCCBootstrap-x86_64-apple-darwin14.v9.1.0.x86_64-linux-musl.squashfs".download]]
+    sha256 = "97426a6031b75e47bd63dcc7a378653b4c7a6eae46602ad8146fda3fc305109f"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v9.1.0+6/GCCBootstrap-x86_64-apple-darwin14.v9.1.0.x86_64-linux-musl.squashfs.tar.gz"
+
+[["GCCBootstrap-x86_64-apple-darwin14.v9.1.0.x86_64-linux-musl.unpacked"]]
+arch = "x86_64"
+git-tree-sha1 = "fc8f46a6ff13fa85864a8c34d54a8c12661e0290"
+lazy = true
+libc = "musl"
+os = "linux"
+
+    [["GCCBootstrap-x86_64-apple-darwin14.v9.1.0.x86_64-linux-musl.unpacked".download]]
+    sha256 = "d65ed469ce5419e36b635ce199b6b496e96c1525f26172f0630a696b3b894a39"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/GCCBootstrap-v9.1.0+6/GCCBootstrap-x86_64-apple-darwin14.v9.1.0.x86_64-linux-musl.unpacked.tar.gz"
 
 [["GCCBootstrap-x86_64-linux-gnu.v10.2.0.x86_64-linux-musl.squashfs"]]
 arch = "x86_64"
@@ -4618,6 +4640,28 @@ os = "linux"
     sha256 = "124be3088ebab56c3d9647b80dc87fff57f0646b4eafe6443ced7a1d41eb50c1"
     url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.11.20/PlatformSupport-aarch64-apple-darwin20.v2026.11.20.x86_64-linux-musl.unpacked.tar.gz"
 
+[["PlatformSupport-aarch64-apple-darwin20.v2026.12.23.x86_64-linux-musl.squashfs"]]
+arch = "x86_64"
+git-tree-sha1 = "108298b2864959ba7aa61e8478172c03baaa83f1"
+lazy = true
+libc = "musl"
+os = "linux"
+
+    [["PlatformSupport-aarch64-apple-darwin20.v2026.12.23.x86_64-linux-musl.squashfs".download]]
+    sha256 = "61af88a8df10f6c7ec0af65efc52fc3c9a29f1aad4c8edc2eeadb753551b2974"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.12.23/PlatformSupport-aarch64-apple-darwin20.v2026.12.23.x86_64-linux-musl.squashfs.tar.gz"
+
+[["PlatformSupport-aarch64-apple-darwin20.v2026.12.23.x86_64-linux-musl.unpacked"]]
+arch = "x86_64"
+git-tree-sha1 = "6a19337e27fe5eb9ae152210d662a85a14fd3291"
+lazy = true
+libc = "musl"
+os = "linux"
+
+    [["PlatformSupport-aarch64-apple-darwin20.v2026.12.23.x86_64-linux-musl.unpacked".download]]
+    sha256 = "124be3088ebab56c3d9647b80dc87fff57f0646b4eafe6443ced7a1d41eb50c1"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.12.23/PlatformSupport-aarch64-apple-darwin20.v2026.12.23.x86_64-linux-musl.unpacked.tar.gz"
+
 [["PlatformSupport-aarch64-linux-gnu.v2021.8.10.x86_64-linux-musl.squashfs"]]
 arch = "x86_64"
 git-tree-sha1 = "cd2855e8e8df4fbf674a00607472bcbb75df4945"
@@ -4749,6 +4793,28 @@ os = "linux"
     [["PlatformSupport-aarch64-linux-gnu.v2026.11.20.x86_64-linux-musl.unpacked".download]]
     sha256 = "234058053cd70fb4f7aa7185354112cd512637c5c26d3116926480c9d07b2679"
     url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.11.20/PlatformSupport-aarch64-linux-gnu.v2026.11.20.x86_64-linux-musl.unpacked.tar.gz"
+
+[["PlatformSupport-aarch64-linux-gnu.v2026.12.23.x86_64-linux-musl.squashfs"]]
+arch = "x86_64"
+git-tree-sha1 = "5c1d10213b0f5189413d6fed6d469aa291d8ebc2"
+lazy = true
+libc = "musl"
+os = "linux"
+
+    [["PlatformSupport-aarch64-linux-gnu.v2026.12.23.x86_64-linux-musl.squashfs".download]]
+    sha256 = "fb1e7d57d66a228e1504a0675b109c5cf9d6041e59d9d163cbc1c69f378d100d"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.12.23/PlatformSupport-aarch64-linux-gnu.v2026.12.23.x86_64-linux-musl.squashfs.tar.gz"
+
+[["PlatformSupport-aarch64-linux-gnu.v2026.12.23.x86_64-linux-musl.unpacked"]]
+arch = "x86_64"
+git-tree-sha1 = "996bb00d216945bb012beeca70becaf5669b9b8c"
+lazy = true
+libc = "musl"
+os = "linux"
+
+    [["PlatformSupport-aarch64-linux-gnu.v2026.12.23.x86_64-linux-musl.unpacked".download]]
+    sha256 = "234058053cd70fb4f7aa7185354112cd512637c5c26d3116926480c9d07b2679"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.12.23/PlatformSupport-aarch64-linux-gnu.v2026.12.23.x86_64-linux-musl.unpacked.tar.gz"
 
 [["PlatformSupport-aarch64-linux-musl.v2021.8.10.x86_64-linux-musl.squashfs"]]
 arch = "x86_64"
@@ -4882,6 +4948,28 @@ os = "linux"
     sha256 = "d14cde5502f85c3b8d232fba1e3d40005fb94286d714bed520d36f39edb0d237"
     url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.11.20/PlatformSupport-aarch64-linux-musl.v2026.11.20.x86_64-linux-musl.unpacked.tar.gz"
 
+[["PlatformSupport-aarch64-linux-musl.v2026.12.23.x86_64-linux-musl.squashfs"]]
+arch = "x86_64"
+git-tree-sha1 = "f8e4c505f02c135aabce027f801602b1fa14078c"
+lazy = true
+libc = "musl"
+os = "linux"
+
+    [["PlatformSupport-aarch64-linux-musl.v2026.12.23.x86_64-linux-musl.squashfs".download]]
+    sha256 = "998d5a8b70a6f4a7b723f53e88d3612c6286bef00675e7349c57c8c1bb12fa86"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.12.23/PlatformSupport-aarch64-linux-musl.v2026.12.23.x86_64-linux-musl.squashfs.tar.gz"
+
+[["PlatformSupport-aarch64-linux-musl.v2026.12.23.x86_64-linux-musl.unpacked"]]
+arch = "x86_64"
+git-tree-sha1 = "32950a205d70ad63167f56c3638c828682e2844a"
+lazy = true
+libc = "musl"
+os = "linux"
+
+    [["PlatformSupport-aarch64-linux-musl.v2026.12.23.x86_64-linux-musl.unpacked".download]]
+    sha256 = "d14cde5502f85c3b8d232fba1e3d40005fb94286d714bed520d36f39edb0d237"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.12.23/PlatformSupport-aarch64-linux-musl.v2026.12.23.x86_64-linux-musl.unpacked.tar.gz"
+
 [["PlatformSupport-aarch64-unknown-freebsd13.2.v2024.8.10.x86_64-linux-musl.squashfs"]]
 arch = "x86_64"
 git-tree-sha1 = "c72d1fa0565a34d098e62104b51312b95545f2ef"
@@ -4969,6 +5057,28 @@ os = "linux"
     [["PlatformSupport-aarch64-unknown-freebsd14.1.v2026.11.20.x86_64-linux-musl.unpacked".download]]
     sha256 = "11737830085a3e5b986a93e2c41e6323407eee2d1dfe3af78a14c7dcd1dcc6a2"
     url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.11.20/PlatformSupport-aarch64-unknown-freebsd14.1.v2026.11.20.x86_64-linux-musl.unpacked.tar.gz"
+
+[["PlatformSupport-aarch64-unknown-freebsd14.1.v2026.12.23.x86_64-linux-musl.squashfs"]]
+arch = "x86_64"
+git-tree-sha1 = "c86dcb9ddf4771082429adead570bb70fc8c0c07"
+lazy = true
+libc = "musl"
+os = "linux"
+
+    [["PlatformSupport-aarch64-unknown-freebsd14.1.v2026.12.23.x86_64-linux-musl.squashfs".download]]
+    sha256 = "425e802ffdbcdf7ce1ba4376bb570b2270b507485b6d923823dbcb197ce86e6b"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.12.23/PlatformSupport-aarch64-unknown-freebsd14.1.v2026.12.23.x86_64-linux-musl.squashfs.tar.gz"
+
+[["PlatformSupport-aarch64-unknown-freebsd14.1.v2026.12.23.x86_64-linux-musl.unpacked"]]
+arch = "x86_64"
+git-tree-sha1 = "7bd7891f6cf6af0c1cf2fabf3c6e00f9964aef0e"
+lazy = true
+libc = "musl"
+os = "linux"
+
+    [["PlatformSupport-aarch64-unknown-freebsd14.1.v2026.12.23.x86_64-linux-musl.unpacked".download]]
+    sha256 = "11737830085a3e5b986a93e2c41e6323407eee2d1dfe3af78a14c7dcd1dcc6a2"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.12.23/PlatformSupport-aarch64-unknown-freebsd14.1.v2026.12.23.x86_64-linux-musl.unpacked.tar.gz"
 
 [["PlatformSupport-armv7l-linux-gnueabihf.v2021.8.10.x86_64-linux-musl.squashfs"]]
 arch = "x86_64"
@@ -5102,6 +5212,28 @@ os = "linux"
     sha256 = "e50ffe753eaee76f3d4e07ebc35dc3e8175a360ee74de233b1095b1f74a078ee"
     url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.11.20/PlatformSupport-armv7l-linux-gnueabihf.v2026.11.20.x86_64-linux-musl.unpacked.tar.gz"
 
+[["PlatformSupport-armv7l-linux-gnueabihf.v2026.12.23.x86_64-linux-musl.squashfs"]]
+arch = "x86_64"
+git-tree-sha1 = "6f108bec1f0b76e669ab7449a808a3874a308f44"
+lazy = true
+libc = "musl"
+os = "linux"
+
+    [["PlatformSupport-armv7l-linux-gnueabihf.v2026.12.23.x86_64-linux-musl.squashfs".download]]
+    sha256 = "06f986db26911a723ff1f8733e1614bb01ffd820b55fba12626d8f2b7ba13930"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.12.23/PlatformSupport-armv7l-linux-gnueabihf.v2026.12.23.x86_64-linux-musl.squashfs.tar.gz"
+
+[["PlatformSupport-armv7l-linux-gnueabihf.v2026.12.23.x86_64-linux-musl.unpacked"]]
+arch = "x86_64"
+git-tree-sha1 = "cb57a8c9c5733380ffb9f744de8552d6babbb5fa"
+lazy = true
+libc = "musl"
+os = "linux"
+
+    [["PlatformSupport-armv7l-linux-gnueabihf.v2026.12.23.x86_64-linux-musl.unpacked".download]]
+    sha256 = "e50ffe753eaee76f3d4e07ebc35dc3e8175a360ee74de233b1095b1f74a078ee"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.12.23/PlatformSupport-armv7l-linux-gnueabihf.v2026.12.23.x86_64-linux-musl.unpacked.tar.gz"
+
 [["PlatformSupport-armv7l-linux-musleabihf.v2021.8.10.x86_64-linux-musl.squashfs"]]
 arch = "x86_64"
 git-tree-sha1 = "3d6bc9b775c18c958cccbdd8b704575dd8a2ecdc"
@@ -5233,6 +5365,28 @@ os = "linux"
     [["PlatformSupport-armv7l-linux-musleabihf.v2026.11.20.x86_64-linux-musl.unpacked".download]]
     sha256 = "d3aa39c3f3ab559c92423e52ed0a590b985d5d693caf77c56334d1487101cd56"
     url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.11.20/PlatformSupport-armv7l-linux-musleabihf.v2026.11.20.x86_64-linux-musl.unpacked.tar.gz"
+
+[["PlatformSupport-armv7l-linux-musleabihf.v2026.12.23.x86_64-linux-musl.squashfs"]]
+arch = "x86_64"
+git-tree-sha1 = "12cb7b5ce7e95d5b557ca39d57d242bceb698c36"
+lazy = true
+libc = "musl"
+os = "linux"
+
+    [["PlatformSupport-armv7l-linux-musleabihf.v2026.12.23.x86_64-linux-musl.squashfs".download]]
+    sha256 = "ce222965740a2e8622dfa594c0c807c5e3a3ad98832816e3c6de09eb9951e590"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.12.23/PlatformSupport-armv7l-linux-musleabihf.v2026.12.23.x86_64-linux-musl.squashfs.tar.gz"
+
+[["PlatformSupport-armv7l-linux-musleabihf.v2026.12.23.x86_64-linux-musl.unpacked"]]
+arch = "x86_64"
+git-tree-sha1 = "32e6604ba641f8bd2e198cfd1f036d870d331669"
+lazy = true
+libc = "musl"
+os = "linux"
+
+    [["PlatformSupport-armv7l-linux-musleabihf.v2026.12.23.x86_64-linux-musl.unpacked".download]]
+    sha256 = "d3aa39c3f3ab559c92423e52ed0a590b985d5d693caf77c56334d1487101cd56"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.12.23/PlatformSupport-armv7l-linux-musleabihf.v2026.12.23.x86_64-linux-musl.unpacked.tar.gz"
 
 [["PlatformSupport-i686-linux-gnu.v2021.8.10.x86_64-linux-musl.squashfs"]]
 arch = "x86_64"
@@ -5366,6 +5520,28 @@ os = "linux"
     sha256 = "c43eed8ff5c2b29c228f0c7f56c8b92adda0c06495b943898a2febb437cfdbef"
     url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.11.20/PlatformSupport-i686-linux-gnu.v2026.11.20.x86_64-linux-musl.unpacked.tar.gz"
 
+[["PlatformSupport-i686-linux-gnu.v2026.12.23.x86_64-linux-musl.squashfs"]]
+arch = "x86_64"
+git-tree-sha1 = "da5963f0a7c746e4086fc5e4a6a826e8c7283002"
+lazy = true
+libc = "musl"
+os = "linux"
+
+    [["PlatformSupport-i686-linux-gnu.v2026.12.23.x86_64-linux-musl.squashfs".download]]
+    sha256 = "0d16bb6c194e9d57b65e6408da888011e998c9ef4e1de272cab810eabd133086"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.12.23/PlatformSupport-i686-linux-gnu.v2026.12.23.x86_64-linux-musl.squashfs.tar.gz"
+
+[["PlatformSupport-i686-linux-gnu.v2026.12.23.x86_64-linux-musl.unpacked"]]
+arch = "x86_64"
+git-tree-sha1 = "c9f9cdab2e0a4451d2ce0048f96fe23ad7f05914"
+lazy = true
+libc = "musl"
+os = "linux"
+
+    [["PlatformSupport-i686-linux-gnu.v2026.12.23.x86_64-linux-musl.unpacked".download]]
+    sha256 = "c43eed8ff5c2b29c228f0c7f56c8b92adda0c06495b943898a2febb437cfdbef"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.12.23/PlatformSupport-i686-linux-gnu.v2026.12.23.x86_64-linux-musl.unpacked.tar.gz"
+
 [["PlatformSupport-i686-linux-musl.v2021.8.10.x86_64-linux-musl.squashfs"]]
 arch = "x86_64"
 git-tree-sha1 = "071be9bbdead0022ef12e72ac33771543d129643"
@@ -5497,6 +5673,28 @@ os = "linux"
     [["PlatformSupport-i686-linux-musl.v2026.11.20.x86_64-linux-musl.unpacked".download]]
     sha256 = "6eb48396ee8f37e29886d742c86be3ca625aa1588b23ec254f0349a78f7ff97e"
     url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.11.20/PlatformSupport-i686-linux-musl.v2026.11.20.x86_64-linux-musl.unpacked.tar.gz"
+
+[["PlatformSupport-i686-linux-musl.v2026.12.23.x86_64-linux-musl.squashfs"]]
+arch = "x86_64"
+git-tree-sha1 = "3c89dcf9decc4338d9a68523b2ab8a47c1375dd4"
+lazy = true
+libc = "musl"
+os = "linux"
+
+    [["PlatformSupport-i686-linux-musl.v2026.12.23.x86_64-linux-musl.squashfs".download]]
+    sha256 = "b8f84a3774c6dbf7d8fb2cdf0fabe44160118e6c0e96911bc0f7ad127e8df6b3"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.12.23/PlatformSupport-i686-linux-musl.v2026.12.23.x86_64-linux-musl.squashfs.tar.gz"
+
+[["PlatformSupport-i686-linux-musl.v2026.12.23.x86_64-linux-musl.unpacked"]]
+arch = "x86_64"
+git-tree-sha1 = "3a3a1997a099f8428829bbf4580d5778a45b5133"
+lazy = true
+libc = "musl"
+os = "linux"
+
+    [["PlatformSupport-i686-linux-musl.v2026.12.23.x86_64-linux-musl.unpacked".download]]
+    sha256 = "6eb48396ee8f37e29886d742c86be3ca625aa1588b23ec254f0349a78f7ff97e"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.12.23/PlatformSupport-i686-linux-musl.v2026.12.23.x86_64-linux-musl.unpacked.tar.gz"
 
 [["PlatformSupport-i686-w64-mingw32.v2021.8.10.x86_64-linux-musl.squashfs"]]
 arch = "x86_64"
@@ -5630,6 +5828,28 @@ os = "linux"
     sha256 = "e1962794d210aeaaddd9d16507673d87d42b14370b6584dbd47bad657544b7f9"
     url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.11.20/PlatformSupport-i686-w64-mingw32.v2026.11.20.x86_64-linux-musl.unpacked.tar.gz"
 
+[["PlatformSupport-i686-w64-mingw32.v2026.12.23.x86_64-linux-musl.squashfs"]]
+arch = "x86_64"
+git-tree-sha1 = "23756cf8d79eb17aa30dbcfb02266296a1d731f0"
+lazy = true
+libc = "musl"
+os = "linux"
+
+    [["PlatformSupport-i686-w64-mingw32.v2026.12.23.x86_64-linux-musl.squashfs".download]]
+    sha256 = "fd9e48d3b8bffa543842bc061385477d117e152dd93efd982332c47b5b197c43"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.12.23/PlatformSupport-i686-w64-mingw32.v2026.12.23.x86_64-linux-musl.squashfs.tar.gz"
+
+[["PlatformSupport-i686-w64-mingw32.v2026.12.23.x86_64-linux-musl.unpacked"]]
+arch = "x86_64"
+git-tree-sha1 = "59749ddfafee9ad44ab0bd1ec51230be13ab9787"
+lazy = true
+libc = "musl"
+os = "linux"
+
+    [["PlatformSupport-i686-w64-mingw32.v2026.12.23.x86_64-linux-musl.unpacked".download]]
+    sha256 = "e1962794d210aeaaddd9d16507673d87d42b14370b6584dbd47bad657544b7f9"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.12.23/PlatformSupport-i686-w64-mingw32.v2026.12.23.x86_64-linux-musl.unpacked.tar.gz"
+
 [["PlatformSupport-powerpc64le-linux-gnu.v2021.8.10.x86_64-linux-musl.squashfs"]]
 arch = "x86_64"
 git-tree-sha1 = "198246d0ca4e14793083922c86c5e7f18ee3bb14"
@@ -5762,6 +5982,28 @@ os = "linux"
     sha256 = "396bccc9015aee8c78f67add87c8ae09fc6562f67c98d93125ff535105bc19a0"
     url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.11.20/PlatformSupport-powerpc64le-linux-gnu.v2026.11.20.x86_64-linux-musl.unpacked.tar.gz"
 
+[["PlatformSupport-powerpc64le-linux-gnu.v2026.12.23.x86_64-linux-musl.squashfs"]]
+arch = "x86_64"
+git-tree-sha1 = "e847cecdc367d6cb04b4f9e15dcf11f970c9d7f5"
+lazy = true
+libc = "musl"
+os = "linux"
+
+    [["PlatformSupport-powerpc64le-linux-gnu.v2026.12.23.x86_64-linux-musl.squashfs".download]]
+    sha256 = "707dc200f81746e04c6fcacc04dff258f656c3b0ea82021593525d5159d05bfb"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.12.23/PlatformSupport-powerpc64le-linux-gnu.v2026.12.23.x86_64-linux-musl.squashfs.tar.gz"
+
+[["PlatformSupport-powerpc64le-linux-gnu.v2026.12.23.x86_64-linux-musl.unpacked"]]
+arch = "x86_64"
+git-tree-sha1 = "52212cf9551b0a18b5de9436b450bbbe7dd0021b"
+lazy = true
+libc = "musl"
+os = "linux"
+
+    [["PlatformSupport-powerpc64le-linux-gnu.v2026.12.23.x86_64-linux-musl.unpacked".download]]
+    sha256 = "396bccc9015aee8c78f67add87c8ae09fc6562f67c98d93125ff535105bc19a0"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.12.23/PlatformSupport-powerpc64le-linux-gnu.v2026.12.23.x86_64-linux-musl.unpacked.tar.gz"
+
 [["PlatformSupport-riscv64-linux-gnu.v2024.12.21.x86_64-linux-musl.squashfs"]]
 arch = "x86_64"
 git-tree-sha1 = "b176fca4332dbcd60e0f4195feafef712394be6d"
@@ -5849,6 +6091,28 @@ os = "linux"
     [["PlatformSupport-riscv64-linux-gnu.v2026.11.20.x86_64-linux-musl.unpacked".download]]
     sha256 = "516dacc011a86e6abcce685c00ef6e02f95379dcc7d6e0fa48f31aca43e37347"
     url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.11.20/PlatformSupport-riscv64-linux-gnu.v2026.11.20.x86_64-linux-musl.unpacked.tar.gz"
+
+[["PlatformSupport-riscv64-linux-gnu.v2026.12.23.x86_64-linux-musl.squashfs"]]
+arch = "x86_64"
+git-tree-sha1 = "9b6b74e6c6ed0a11e177a1d7990d88f7af0b588b"
+lazy = true
+libc = "musl"
+os = "linux"
+
+    [["PlatformSupport-riscv64-linux-gnu.v2026.12.23.x86_64-linux-musl.squashfs".download]]
+    sha256 = "c6791a7c920b89593c13132c499cfc944aa0951d2384991270ba995ea5fd07a2"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.12.23/PlatformSupport-riscv64-linux-gnu.v2026.12.23.x86_64-linux-musl.squashfs.tar.gz"
+
+[["PlatformSupport-riscv64-linux-gnu.v2026.12.23.x86_64-linux-musl.unpacked"]]
+arch = "x86_64"
+git-tree-sha1 = "e32677e39877bd1feee8aa7d5c007175749579d8"
+lazy = true
+libc = "musl"
+os = "linux"
+
+    [["PlatformSupport-riscv64-linux-gnu.v2026.12.23.x86_64-linux-musl.unpacked".download]]
+    sha256 = "516dacc011a86e6abcce685c00ef6e02f95379dcc7d6e0fa48f31aca43e37347"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.12.23/PlatformSupport-riscv64-linux-gnu.v2026.12.23.x86_64-linux-musl.unpacked.tar.gz"
 
 [["PlatformSupport-riscv64-linux-musl.v2024.12.21.x86_64-linux-musl.squashfs"]]
 arch = "x86_64"
@@ -6004,6 +6268,28 @@ os = "linux"
     sha256 = "b2bf9b40a965edb546c9e872f8479434570432755eb6c312c40db0f52b2e9cff"
     url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2025.8.13/PlatformSupport-x86_64-apple-darwin14.v2025.8.13.x86_64-linux-musl.unpacked.tar.gz"
 
+[["PlatformSupport-x86_64-apple-darwin14.v2026.12.23.x86_64-linux-musl.squashfs"]]
+arch = "x86_64"
+git-tree-sha1 = "f13a04a503f94f97e4ee20ad3c790cbba5881584"
+lazy = true
+libc = "musl"
+os = "linux"
+
+    [["PlatformSupport-x86_64-apple-darwin14.v2026.12.23.x86_64-linux-musl.squashfs".download]]
+    sha256 = "69ad473e6bcfedf987e39c44d2d038848fdce3a251ca2a3961db3cdc8bed1345"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.12.23/PlatformSupport-x86_64-apple-darwin14.v2026.12.23.x86_64-linux-musl.squashfs.tar.gz"
+
+[["PlatformSupport-x86_64-apple-darwin14.v2026.12.23.x86_64-linux-musl.unpacked"]]
+arch = "x86_64"
+git-tree-sha1 = "31e15953ddd59194dce10661fe5d8268beaf4210"
+lazy = true
+libc = "musl"
+os = "linux"
+
+    [["PlatformSupport-x86_64-apple-darwin14.v2026.12.23.x86_64-linux-musl.unpacked".download]]
+    sha256 = "b2bf9b40a965edb546c9e872f8479434570432755eb6c312c40db0f52b2e9cff"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.12.23/PlatformSupport-x86_64-apple-darwin14.v2026.12.23.x86_64-linux-musl.unpacked.tar.gz"
+
 [["PlatformSupport-x86_64-apple-darwin20.v2026.11.20.x86_64-linux-musl.squashfs"]]
 arch = "x86_64"
 git-tree-sha1 = "25129df9ff249d6819615dbf7cefcc205527e167"
@@ -6158,6 +6444,28 @@ os = "linux"
     sha256 = "ff7d5e5396d2d62adaa4733b8453f7c40878f52952cdf8b6112b6be31d12bb64"
     url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.11.20/PlatformSupport-x86_64-linux-gnu.v2026.11.20.x86_64-linux-musl.unpacked.tar.gz"
 
+[["PlatformSupport-x86_64-linux-gnu.v2026.12.23.x86_64-linux-musl.squashfs"]]
+arch = "x86_64"
+git-tree-sha1 = "019b096c463e8b6e525965690688d74bb7870ec1"
+lazy = true
+libc = "musl"
+os = "linux"
+
+    [["PlatformSupport-x86_64-linux-gnu.v2026.12.23.x86_64-linux-musl.squashfs".download]]
+    sha256 = "512a93aa325eb8ec9038c6d6546efdb1b6b0840f759109278604abf1eaa4b4bd"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.12.23/PlatformSupport-x86_64-linux-gnu.v2026.12.23.x86_64-linux-musl.squashfs.tar.gz"
+
+[["PlatformSupport-x86_64-linux-gnu.v2026.12.23.x86_64-linux-musl.unpacked"]]
+arch = "x86_64"
+git-tree-sha1 = "0a4fcd057d87f56cd0a41a9e860a8a3ee80498a2"
+lazy = true
+libc = "musl"
+os = "linux"
+
+    [["PlatformSupport-x86_64-linux-gnu.v2026.12.23.x86_64-linux-musl.unpacked".download]]
+    sha256 = "ff7d5e5396d2d62adaa4733b8453f7c40878f52952cdf8b6112b6be31d12bb64"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.12.23/PlatformSupport-x86_64-linux-gnu.v2026.12.23.x86_64-linux-musl.unpacked.tar.gz"
+
 [["PlatformSupport-x86_64-linux-musl.v2021.8.10.x86_64-linux-musl.squashfs"]]
 arch = "x86_64"
 git-tree-sha1 = "5bc3aca01ec5f2f8dd4d524749c6b218f389453d"
@@ -6289,6 +6597,28 @@ os = "linux"
     [["PlatformSupport-x86_64-linux-musl.v2026.11.20.x86_64-linux-musl.unpacked".download]]
     sha256 = "49011cdedc2e9a6d8c2efa486975417b7b159bd531c11f262e3d15e89fac0d34"
     url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.11.20/PlatformSupport-x86_64-linux-musl.v2026.11.20.x86_64-linux-musl.unpacked.tar.gz"
+
+[["PlatformSupport-x86_64-linux-musl.v2026.12.23.x86_64-linux-musl.squashfs"]]
+arch = "x86_64"
+git-tree-sha1 = "de03b9889fa258b2aac8dd979c996236af635c48"
+lazy = true
+libc = "musl"
+os = "linux"
+
+    [["PlatformSupport-x86_64-linux-musl.v2026.12.23.x86_64-linux-musl.squashfs".download]]
+    sha256 = "38b7463c41e515d380a4149eaad8cd09d4d4d7f86940b9b023ae853b0956e144"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.12.23/PlatformSupport-x86_64-linux-musl.v2026.12.23.x86_64-linux-musl.squashfs.tar.gz"
+
+[["PlatformSupport-x86_64-linux-musl.v2026.12.23.x86_64-linux-musl.unpacked"]]
+arch = "x86_64"
+git-tree-sha1 = "2490e039b539ff034f738a037cec466a9710c963"
+lazy = true
+libc = "musl"
+os = "linux"
+
+    [["PlatformSupport-x86_64-linux-musl.v2026.12.23.x86_64-linux-musl.unpacked".download]]
+    sha256 = "49011cdedc2e9a6d8c2efa486975417b7b159bd531c11f262e3d15e89fac0d34"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.12.23/PlatformSupport-x86_64-linux-musl.v2026.12.23.x86_64-linux-musl.unpacked.tar.gz"
 
 [["PlatformSupport-x86_64-unknown-freebsd12.2.v2021.8.10.x86_64-linux-musl.squashfs"]]
 arch = "x86_64"
@@ -6422,6 +6752,28 @@ os = "linux"
     sha256 = "5633de7dfab335264f03719555c4976e6bd210bbb2f0a3583da52105b8d42ab4"
     url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.11.20/PlatformSupport-x86_64-unknown-freebsd14.1.v2026.11.20.x86_64-linux-musl.unpacked.tar.gz"
 
+[["PlatformSupport-x86_64-unknown-freebsd14.1.v2026.12.23.x86_64-linux-musl.squashfs"]]
+arch = "x86_64"
+git-tree-sha1 = "e896bcd19aca878aec3fb679896465ba75a1d857"
+lazy = true
+libc = "musl"
+os = "linux"
+
+    [["PlatformSupport-x86_64-unknown-freebsd14.1.v2026.12.23.x86_64-linux-musl.squashfs".download]]
+    sha256 = "24776bb3d9e72f33c41165d86fbdae89530ac66685da9259a5cd75b3833e85aa"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.12.23/PlatformSupport-x86_64-unknown-freebsd14.1.v2026.12.23.x86_64-linux-musl.squashfs.tar.gz"
+
+[["PlatformSupport-x86_64-unknown-freebsd14.1.v2026.12.23.x86_64-linux-musl.unpacked"]]
+arch = "x86_64"
+git-tree-sha1 = "4167ce84dfe5134401782705456419f38a716148"
+lazy = true
+libc = "musl"
+os = "linux"
+
+    [["PlatformSupport-x86_64-unknown-freebsd14.1.v2026.12.23.x86_64-linux-musl.unpacked".download]]
+    sha256 = "5633de7dfab335264f03719555c4976e6bd210bbb2f0a3583da52105b8d42ab4"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.12.23/PlatformSupport-x86_64-unknown-freebsd14.1.v2026.12.23.x86_64-linux-musl.unpacked.tar.gz"
+
 [["PlatformSupport-x86_64-w64-mingw32.v2021.8.10.x86_64-linux-musl.squashfs"]]
 arch = "x86_64"
 git-tree-sha1 = "ba7de17fc6f16e9adacff4292e96a713fe2291bf"
@@ -6553,6 +6905,28 @@ os = "linux"
     [["PlatformSupport-x86_64-w64-mingw32.v2026.11.20.x86_64-linux-musl.unpacked".download]]
     sha256 = "7653dd182e780cc3ddaaf75e8bed11452a27406d083f4fd8e328d5e71ae57726"
     url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.11.20/PlatformSupport-x86_64-w64-mingw32.v2026.11.20.x86_64-linux-musl.unpacked.tar.gz"
+
+[["PlatformSupport-x86_64-w64-mingw32.v2026.12.23.x86_64-linux-musl.squashfs"]]
+arch = "x86_64"
+git-tree-sha1 = "4f7a448e74e9e46cd8cc962c0f08eb7ab489afc5"
+lazy = true
+libc = "musl"
+os = "linux"
+
+    [["PlatformSupport-x86_64-w64-mingw32.v2026.12.23.x86_64-linux-musl.squashfs".download]]
+    sha256 = "7967dc6ddbb259bd3a66f08b22f30e4050b4a503a850364fd55be543b74e224f"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.12.23/PlatformSupport-x86_64-w64-mingw32.v2026.12.23.x86_64-linux-musl.squashfs.tar.gz"
+
+[["PlatformSupport-x86_64-w64-mingw32.v2026.12.23.x86_64-linux-musl.unpacked"]]
+arch = "x86_64"
+git-tree-sha1 = "440b5a5af0c486ab79cb4d9310176067aecc2631"
+lazy = true
+libc = "musl"
+os = "linux"
+
+    [["PlatformSupport-x86_64-w64-mingw32.v2026.12.23.x86_64-linux-musl.unpacked".download]]
+    sha256 = "7653dd182e780cc3ddaaf75e8bed11452a27406d083f4fd8e328d5e71ae57726"
+    url = "https://github.com/JuliaPackaging/Yggdrasil/releases/download/PlatformSupport-v2026.12.23/PlatformSupport-x86_64-w64-mingw32.v2026.12.23.x86_64-linux-musl.unpacked.tar.gz"
 
 [["Rootfs.v2025.7.4.x86_64-linux-musl.squashfs"]]
 arch = "x86_64"
