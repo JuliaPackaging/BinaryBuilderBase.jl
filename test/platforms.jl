@@ -64,7 +64,7 @@ end
 end
 
 @testset "Concrete OS versions" begin
-    for (p, os_ver) in ((Platform("x86_64", "macos"), v"20"),
+    for (p, os_ver) in ((Platform("x86_64", "macos"), v"14"),
                         (Platform("aarch64", "macos"), v"20"),
                         (Platform("x86_64", "freebsd"), v"14.1"),
                         (Platform("aarch64", "freebsd"), v"14.1"))
