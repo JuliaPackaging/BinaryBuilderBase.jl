@@ -508,7 +508,7 @@ function gcc_version(p::AbstractPlatform,
 
     # Msan uses clang, which emits R_X86_64_REX_GOTPCRELX, and thus requires
     # binutils >= 2.26.
-    if sanitize(p) in ("memory", "memory_origins", "address")
+    if uses_msan(p) || sanitize(p) == "address"
         GCC_builds = filter(b -> getversion(b) ≥ v"6", GCC_builds)
     end
 
@@ -553,6 +553,11 @@ function llvm_version(p::AbstractPlatform, LLVM_builds::Vector{LLVMBuild})
     elseif march(p) in ("apple_m1",)
         # The target `apple-m1` was introduced in LLVM 13
         LLVM_builds = filter(b -> getversion(b) >= v"13.0", LLVM_builds)
+    end
+
+    # This is the default of Clang 16 and later
+    if msan_param_retval(p)
+        LLVM_builds = filter(b -> getversion(b) >= v"16", LLVM_builds)
     end
 
     return getversion.(LLVM_builds)
@@ -856,7 +861,7 @@ function expand_gfortran_versions(platform::AbstractPlatform; old_abis::Bool=fal
         return [platform]
     end
 
-    if sanitize(platform) == "memory"
+    if uses_msan(platform)
         return [platform] #MSAN doesn't use libgfortran, it uses libflang
     end
 
@@ -906,7 +911,7 @@ function expand_cxxstring_abis(platform::AbstractPlatform; skip=Sys.isbsd, old_a
         return [platform]
     end
 
-    if sanitize(platform) == "memory"
+    if uses_msan(platform)
         p = deepcopy(platform)
         p["cxxstring_abi"] = "cxx11" # Clang only seems to generate cxx11 abi
         return [p]

@@ -146,7 +146,7 @@ end
 
 # Platforms for which Clang should be the default compiler.
 prefer_clang(p::AbstractPlatform) =
-    Sys.isbsd(p) || sanitize(p) in ("memory", "memory_origins", "address")
+    Sys.isbsd(p) || uses_msan(p) || sanitize(p) == "address"
 
 # Add the string ABI define
 function add_cxx_abi(p::AbstractPlatform, flags::Vector{String})
@@ -409,14 +409,18 @@ function generate_compiler_wrappers!(platform::AbstractPlatform; bin_path::Abstr
 
     function sanitize_compile_flags!(p::AbstractPlatform, flags::Vector{String})
         if sanitize(p) !== nothing
-            if sanitize(p) == "memory"
+            if sanitize(p) in ("memory", "memory_retval")
                 append!(flags, ["-fsanitize=memory"])
-            elseif sanitize(p) == "memory_origins"
+            elseif sanitize(p) in ("memory_origins", "memory_retval_origins")
                 append!(flags, ["-fsanitize=memory", "-fsanitize-memory-track-origins", "-fno-omit-frame-pointer"])
             elseif sanitize(p) == "address"
                 append!(flags, ["-fsanitize=address"])
             elseif sanitize(p) == "thread"
                 append!(flags, ["-fsanitize=thread"])
+            end
+            # Clang 16 changed the default
+            if uses_msan(p) && !msan_param_retval(p) && !isnothing(clang_version) && clang_version >= v"16"
+                push!(flags, "-fno-sanitize-memory-param-retval")
             end
         end
     end
@@ -424,9 +428,9 @@ function generate_compiler_wrappers!(platform::AbstractPlatform; bin_path::Abstr
     function sanitize_link_flags!(p::AbstractPlatform, flags::Vector{String})
         san = sanitize(p)
         if sanitize(p) !== nothing
-            if sanitize(p) == "memory"
+            if sanitize(p) in ("memory", "memory_retval")
                 append!(flags, ["-fsanitize=memory"])
-            elseif sanitize(p) == "memory_origins"
+            elseif sanitize(p) in ("memory_origins", "memory_retval_origins")
                 append!(flags, ["-fsanitize=memory", "-fsanitize-memory-track-origins", "-fno-omit-frame-pointer"])
             elseif sanitize(p) == "address"
                 append!(flags, ["-fsanitize=address"])

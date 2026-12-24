@@ -49,7 +49,8 @@ end
     @test !prefer_clang(Platform("powerpc64le", "linux"))
     @test !prefer_clang(Platform("riscv64", "linux"))
     @test !prefer_clang(Platform("x86_64", "linux"))
-    @test prefer_clang(Platform("x86_64", "linux"; sanitize="memory"))
+    @test all(prefer_clang(Platform("x86_64", "linux"; sanitize))
+              for sanitize in ("memory", "memory_origins", "memory_retval", "memory_retval_origins"))
     @test !prefer_clang(Platform("x86_64", "linux"; sanitize="thread"))
 end
 

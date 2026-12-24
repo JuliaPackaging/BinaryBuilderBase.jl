@@ -179,3 +179,13 @@ const ARCHITECTURE_FLAGS = Dict(
 )
 march(p::AbstractPlatform; default=nothing) = get(tags(p), "march", default)
 sanitize(p::AbstractPlatform; default=nothing) = get(tags(p), "sanitize", default)
+
+# Whether `p` is built with MemorySanitizer.  Its `sanitize` tags are different ABIs, which can't
+# be mixed in one process: the `_origins` ones also track origins, and the `_retval` ones pass
+# the shadow of parameters and return values differently (see `msan_param_retval`).
+uses_msan(p::AbstractPlatform) =
+    sanitize(p) in ("memory", "memory_origins", "memory_retval", "memory_retval_origins")
+
+# Whether `p` uses the MemorySanitizer ABI that is Clang's default since version 16, in which
+# parameters and return values are checked at the call (`-fsanitize-memory-param-retval`).
+msan_param_retval(p::AbstractPlatform) = sanitize(p) in ("memory_retval", "memory_retval_origins")
