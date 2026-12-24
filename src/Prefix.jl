@@ -850,7 +850,12 @@ end
 
 Given a list of JLL package specifiers, install their artifacts into the build prefix.
 For JLLs with a dynamic artifact selector, run it for the target triplet in the resolved
-dependency project. A selector failure aborts setup. A missing mapping emits a warning.
+dependency project. A selector failure aborts setup.
+
+JLLs without an artifact for `platform` are skipped. Those in `dependencies` are listed in a
+single warning, whose first line CI can look for: `Missing direct dependencies for platform
+<triplet>: <name> v<version>, ...`. Those only pulled in by other JLLs are often expected, and
+are listed in an info message.
 
 The artifacts are installed into the global artifact store, then copied into a temporary location,
 then finally symlinked into the build prefix.  This allows us to (a) save download bandwidth by not
@@ -924,6 +929,7 @@ function setup_dependencies(prefix::Prefix,
                 uuid,
                 tree_hash=pkg.tree_hash,
                 path=pkg.path,
+                version=something(pkg.version, PKG_VERSIONS.VersionSpec("*")),
             ) for (uuid, pkg) in ctx.env.manifest if uuid ∈ installed_jll_uuids
         ]
         @debug "Installed JLL packages" [pkg.name for pkg in installed_jlls]
@@ -961,6 +967,8 @@ function setup_dependencies(prefix::Prefix,
 
         # Load their Artifacts.toml files
         @debug "Loading Artifacts.toml files for dependencies"
+        missing_direct = String[]
+        missing_transitive = String[]
         for dep in installed_jlls
             name = getname(dep)
             @debug "Processing dependency" name dep.uuid dep.tree_hash
@@ -995,7 +1003,7 @@ function setup_dependencies(prefix::Prefix,
             @debug "Using normalized platform" normalized_platform
             meta = dependency_artifact_meta(name[1:end-4], artifacts_toml, normalized_platform, deps_project)
             if meta === nothing
-                @warn("Dependency $(name) does not have a mapping for artifact $(name[1:end-4]) for platform $(triplet(platform))")
+                push!(dep.uuid in dependency_uuids ? missing_direct : missing_transitive, "$(name) v$(dep.version)")
                 continue
             end
             @debug "Found artifact metadata" name meta["git-tree-sha1"]
@@ -1010,6 +1018,17 @@ function setup_dependencies(prefix::Prefix,
 
             # Keep track of our dep paths for later symlinking
             push!(artifact_paths, dest_path)
+        end
+
+        if !isempty(missing_transitive)
+            @info("Missing transitive dependencies for platform $(triplet(platform)): $(join(sort!(missing_transitive), ", "))")
+        end
+        if !isempty(missing_direct)
+            # CI parses the first line
+            @warn("""
+                Missing direct dependencies for platform $(triplet(platform)): $(join(sort!(missing_direct), ", "))
+                They have no artifact for this platform, so the build goes ahead without them. If a newer version
+                has one, raise the `compat` bound; if they aren't needed here, restrict their `platforms`.""")
         end
     end
 
